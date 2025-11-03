@@ -167,7 +167,7 @@ export default async function Blog({ params }: { params: Promise<{ slug: string 
               >
                 {tag}
               </Link>
-              {index < post.metadata.tags.length - 1 && <span className="text-[#555555] dark:text-[#B3B3B3]">, </span>}
+              {index < (post.metadata.tags?.length ?? 0) - 1 && <span className="text-[#555555] dark:text-[#B3B3B3]">, </span>}
             </span>
           ))}
         </div>
