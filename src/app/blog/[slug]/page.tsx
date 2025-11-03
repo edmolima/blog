@@ -1,6 +1,6 @@
 import { baseUrl } from '@/app/sitemap'
 import { CustomMDX } from '@/components/mdx'
-import { formatDate, getBlogPosts } from '@/components/utils'
+import { getBlogPosts } from '@/components/utils'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 
@@ -145,26 +145,30 @@ export default async function Blog({ params }: { params: Promise<{ slug: string 
       <h1 className="title font-bold tracking-tight mb-3 md:mb-4 underline decoration-[rgb(255,111,97)]" style={{ fontSize: '3rem' }}>
         {post.metadata.title}
       </h1>
-      <div className="flex justify-between items-center mt-2 mb-4 text-xs md:text-sm">
-        <time
-          className="text-xs md:text-sm text-[#555555] dark:text-[#B3B3B3]"
-          dateTime={post.metadata.publishedAt}
-        >
-          {formatDate(post.metadata.publishedAt)}
-        </time>
+      <div className="flex justify-between items-center mt-2 mb-2 text-xs md:text-sm">
+        <div className="text-xs md:text-sm text-[#555555] dark:text-[#B3B3B3]">
+          <i>
+            <span>Edmo Lima | </span>
+            <time dateTime={post.metadata.publishedAt}>
+              {new Date(post.metadata.publishedAt).toLocaleString('pt-BR', { month: 'long', year: 'numeric' })}
+            </time>
+          </i>
+        </div>
       </div>
       {post.metadata.tags && post.metadata.tags.length > 0 && (
-        <div className="flex flex-wrap gap-1.5 md:gap-2 mb-6 md:mb-8" role="list" aria-label="Post tags">
-          {post.metadata.tags.map((tag) => (
-            <Link
-              key={tag}
-              href={`/tags/${tag}`}
-              className="no-underline px-2 py-0.5 md:py-1 text-xs rounded bg-white dark:bg-[#1E1E1E] text-[#2E2E2E] dark:text-[#E6E6E6] hover:bg-[#FFFFFF] dark:hover:bg-[#2A2A2A] transition-colors border border-[#DDDDDD] dark:border-[#333333]"
-              role="listitem"
-              aria-label={`View posts tagged with ${tag}`}
-            >
-              {tag}
-            </Link>
+        <div className="mb-6 md:mb-8 text-sm" role="list" aria-label="Post tags">
+          <span className="text-[#555555] dark:text-[#B3B3B3]">tags: </span>
+          {post.metadata.tags.map((tag, index) => (
+            <span key={tag} role="listitem">
+              <Link
+                href={`/tags/${tag}`}
+                className="text-[#2E2E2E] dark:text-[#E6E6E6] hover:underline hover:decoration-[rgb(255,111,97)]"
+                aria-label={`View posts tagged with ${tag}`}
+              >
+                {tag}
+              </Link>
+              {index < post.metadata.tags.length - 1 && <span className="text-[#555555] dark:text-[#B3B3B3]">, </span>}
+            </span>
           ))}
         </div>
       )}
