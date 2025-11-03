@@ -56,6 +56,13 @@ html, body {
   font-feature-settings: 'kern' 1, 'liga' 1, 'calt' 1;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  font-size: 16px;
+}
+
+@media (min-width: 768px) {
+  html, body {
+    font-size: 18px;
+  }
 }
 
 /* Animated underline for links */
@@ -66,10 +73,29 @@ a:not(.no-underline) {
   background-position: 0% 100%;
   background-repeat: no-repeat;
   transition: background-size 0.3s ease-in-out;
+  position: relative;
+}
+
+/* Better touch targets for mobile */
+@media (max-width: 640px) {
+  a:not(.no-underline)::after {
+    content: '';
+    position: absolute;
+    top: -0.25rem;
+    bottom: -0.25rem;
+    left: -0.25rem;
+    right: -0.25rem;
+  }
 }
 
 a:not(.no-underline):hover {
   background-size: 100% 1px;
+}
+
+@media (hover: none) and (pointer: coarse) {
+  a:not(.no-underline):active {
+    background-size: 100% 1px;
+  }
 }
 
 nav a {
@@ -112,16 +138,33 @@ nav a:hover {
 }
 
 .prose pre {
-  @apply rounded-xl overflow-x-auto;
+  @apply rounded-lg md:rounded-xl overflow-x-auto;
   background: #1a1d23;
   border: 1px solid #2d3139;
-  padding: 1.5rem;
+  padding: 1rem;
   line-height: 1.7;
   box-shadow:
     0 2px 4px rgba(0, 0, 0, 0.2),
     0 1px 2px rgba(0, 0, 0, 0.1);
-  font-size: 0.875rem;
+  font-size: 0.813rem;
   color: #e2e8f0;
+  margin-left: -1rem;
+  margin-right: -1rem;
+  border-radius: 0;
+  border-left: none;
+  border-right: none;
+}
+
+@media (min-width: 640px) {
+  .prose pre {
+    margin-left: 0;
+    margin-right: 0;
+    padding: 1.5rem;
+    font-size: 0.875rem;
+    border-radius: 0.75rem;
+    border-left: 1px solid #2d3139;
+    border-right: 1px solid #2d3139;
+  }
 }
 
 html.dark .prose pre {
@@ -132,6 +175,21 @@ html.dark .prose pre {
     0 1px 2px rgba(0, 0, 0, 0.4),
     inset 0 1px 0 rgba(255, 255, 255, 0.05);
   color: #e2e8f0;
+  margin-left: -1rem;
+  margin-right: -1rem;
+  border-radius: 0;
+  border-left: none;
+  border-right: none;
+}
+
+@media (min-width: 640px) {
+  html.dark .prose pre {
+    margin-left: 0;
+    margin-right: 0;
+    border-radius: 0.75rem;
+    border-left: 1px solid #3f3f46;
+    border-right: 1px solid #3f3f46;
+  }
 }
 
 .prose code {
@@ -166,11 +224,28 @@ html.dark .prose code {
 .prose img {
   /* Don't apply styles to next/image */
   @apply m-0;
+  max-width: 100%;
+  height: auto;
+  border-radius: 0.5rem;
+}
+
+@media (min-width: 640px) {
+  .prose img {
+    border-radius: 0.75rem;
+  }
 }
 
 .prose p {
-  @apply my-4;
+  @apply my-3;
   color: #2E2E2E;
+  line-height: 1.7;
+}
+
+@media (min-width: 640px) {
+  .prose p {
+    @apply my-4;
+    line-height: 1.8;
+  }
 }
 
 html.dark .prose p {
@@ -178,19 +253,43 @@ html.dark .prose p {
 }
 
 .prose h1 {
-  @apply text-4xl font-normal tracking-tight mt-8 mb-4;
+  @apply text-3xl font-normal tracking-tight mt-6 mb-3;
+}
+
+@media (min-width: 640px) {
+  .prose h1 {
+    @apply text-4xl mt-8 mb-4;
+  }
 }
 
 .prose h2 {
-  @apply text-2xl font-normal tracking-tight mt-8 mb-3;
+  @apply text-xl font-normal tracking-tight mt-6 mb-3;
+}
+
+@media (min-width: 640px) {
+  .prose h2 {
+    @apply text-2xl mt-8;
+  }
 }
 
 .prose h3 {
-  @apply text-xl font-normal tracking-tight mt-6 mb-2;
+  @apply text-lg font-normal tracking-tight mt-5 mb-2;
+}
+
+@media (min-width: 640px) {
+  .prose h3 {
+    @apply text-xl mt-6;
+  }
 }
 
 .prose h4 {
-  @apply text-lg font-normal tracking-tight mt-6 mb-2;
+  @apply text-base font-normal tracking-tight mt-5 mb-2;
+}
+
+@media (min-width: 640px) {
+  .prose h4 {
+    @apply text-lg mt-6;
+  }
 }
 
 .prose strong {
@@ -198,18 +297,56 @@ html.dark .prose p {
 }
 
 .prose ul {
-  @apply list-disc pl-6;
+  @apply list-disc pl-5;
+  margin-top: 1rem;
+  margin-bottom: 1rem;
+}
+
+@media (min-width: 640px) {
+  .prose ul {
+    @apply pl-6;
+    margin-top: 1.25rem;
+    margin-bottom: 1.25rem;
+  }
+}
+
+.prose ul li {
+  margin-top: 0.5rem;
+  margin-bottom: 0.5rem;
 }
 
 .prose ol {
-  @apply list-decimal pl-6;
+  @apply list-decimal pl-5;
+  margin-top: 1rem;
+  margin-bottom: 1rem;
+}
+
+@media (min-width: 640px) {
+  .prose ol {
+    @apply pl-6;
+    margin-top: 1.25rem;
+    margin-bottom: 1.25rem;
+  }
+}
+
+.prose ol li {
+  margin-top: 0.5rem;
+  margin-bottom: 0.5rem;
 }
 
 .prose blockquote {
-  @apply border-l-4 pl-4 my-6;
+  @apply border-l-4 pl-3 my-4;
   border-left-color: #94a3b8;
   font-style: italic;
   color: #475569;
+  font-size: 0.95rem;
+}
+
+@media (min-width: 640px) {
+  .prose blockquote {
+    @apply pl-4 my-6;
+    font-size: 1rem;
+  }
 }
 
 html.dark .prose blockquote {
@@ -240,11 +377,48 @@ input[type='email'] {
   appearance: none;
 }
 
-table {
+.prose table {
   display: block;
-  max-width: fit-content;
+  width: 100%;
   overflow-x: auto;
-  white-space: nowrap;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+  margin: 1.5rem 0;
+  -webkit-overflow-scrolling: touch;
+}
+
+@media (min-width: 640px) {
+  .prose table {
+    font-size: 0.9375rem;
+    margin: 2rem 0;
+  }
+}
+
+.prose table thead {
+  background-color: #f8f9fa;
+}
+
+html.dark .prose table thead {
+  background-color: #1e1e1e;
+}
+
+.prose table th,
+.prose table td {
+  padding: 0.5rem 0.75rem;
+  text-align: left;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+@media (min-width: 640px) {
+  .prose table th,
+  .prose table td {
+    padding: 0.75rem 1rem;
+  }
+}
+
+html.dark .prose table th,
+html.dark .prose table td {
+  border-bottom-color: #374151;
 }
 
 .title {

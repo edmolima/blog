@@ -85,21 +85,21 @@ export default async function Blog({ params }: { params: Promise<{ slug: string 
           }),
         }}
       />
-      <h1 className="title font-bold text-3xl tracking-tight mb-4">
+      <h1 className="title font-bold tracking-tight mb-3 md:mb-4" style={{ fontSize: '3rem' }}>
         {post.metadata.title}
       </h1>
-      <div className="flex justify-between items-center mt-2 mb-4 text-sm">
-        <p className="text-sm text-[#555555] dark:text-[#B3B3B3]">
+      <div className="flex justify-between items-center mt-2 mb-4 text-xs md:text-sm">
+        <p className="text-xs md:text-sm text-[#555555] dark:text-[#B3B3B3]">
           {formatDate(post.metadata.publishedAt)}
         </p>
       </div>
       {post.metadata.tags && post.metadata.tags.length > 0 && (
-        <div className="flex flex-wrap gap-2 mb-8">
+        <div className="flex flex-wrap gap-1.5 md:gap-2 mb-6 md:mb-8">
           {post.metadata.tags.map((tag) => (
             <Link
               key={tag}
               href={`/tags/${tag}`}
-              className="no-underline px-2 py-1 text-xs rounded bg-white dark:bg-[#1E1E1E] text-[#2E2E2E] dark:text-[#E6E6E6] hover:bg-[#FFFFFF] dark:hover:bg-[#2A2A2A] transition-colors border border-[#DDDDDD] dark:border-[#333333]"
+              className="no-underline px-2 py-0.5 md:py-1 text-xs rounded bg-white dark:bg-[#1E1E1E] text-[#2E2E2E] dark:text-[#E6E6E6] hover:bg-[#FFFFFF] dark:hover:bg-[#2A2A2A] transition-colors border border-[#DDDDDD] dark:border-[#333333]"
             >
               {tag}
             </Link>

@@ -19,14 +19,14 @@ export function BlogPosts() {
         .map((post) => (
           <Link
             key={post.slug}
-            className="flex flex-col space-y-1 mb-4"
+            className="flex flex-col space-y-1 mb-3 md:mb-4"
             href={`/blog/${post.slug}`}
           >
-            <div className="w-full flex flex-col md:flex-row space-x-0 md:space-x-2">
-              <p className="text-[#555555] dark:text-[#B3B3B3] w-[120px] tabular-nums">
+            <div className="w-full flex flex-col md:flex-row md:items-baseline space-x-0 md:space-x-2">
+              <p className="text-[#555555] dark:text-[#B3B3B3] md:w-[120px] tabular-nums text-xs md:text-sm mb-0.5 md:mb-0 md:flex-shrink-0">
                 {formatDate(post.metadata.publishedAt, false)}
               </p>
-              <p className="text-[#2E2E2E] dark:text-[#E6E6E6] tracking-tight">
+              <p className="text-[#2E2E2E] dark:text-[#E6E6E6] tracking-tight text-base md:text-lg">
                 {post.metadata.title}
               </p>
             </div>
