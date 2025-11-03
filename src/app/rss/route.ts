@@ -19,19 +19,29 @@ export async function GET(): Promise<Response> {
           <description>${escapeXml(post.metadata.summary)}</description>
           <pubDate>${new Date(post.metadata.publishedAt).toUTCString()}</pubDate>
           <guid isPermaLink="true">${baseUrl}/blog/${post.slug}</guid>
+          <author>noreply@edmolima.com (Edmo Lima)</author>
+          ${post.metadata.tags ? post.metadata.tags.map(tag => `<category>${escapeXml(tag)}</category>`).join('\n          ') : ''}
         </item>`
     )
     .join('\n')
 
   const rssFeed = `<?xml version="1.0" encoding="UTF-8" ?>
-  <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:dc="http://purl.org/dc/elements/1.1/">
     <channel>
-        <title>Edmo Lima</title>
+        <title>Looped by Edmo Lima</title>
         <link>${baseUrl}</link>
-        <description>Software engineering insights on architecture, development practices, and building better systems.</description>
-        <language>en</language>
+        <description>What I'm learning, what I know, and what I'm learning again. Essays on timeless fundamentals and evolving ideas in software engineering.</description>
+        <language>en-US</language>
         <lastBuildDate>${new Date().toUTCString()}</lastBuildDate>
         <atom:link href="${baseUrl}/rss" rel="self" type="application/rss+xml"/>
+        <managingEditor>noreply@edmolima.com (Edmo Lima)</managingEditor>
+        <webMaster>noreply@edmolima.com (Edmo Lima)</webMaster>
+        <copyright>Copyright ${new Date().getFullYear()} Edmo Lima. All rights reserved.</copyright>
+        <image>
+          <url>${baseUrl}/og?title=${encodeURIComponent('Looped by Edmo Lima')}</url>
+          <title>Looped by Edmo Lima</title>
+          <link>${baseUrl}</link>
+        </image>
         ${itemsXml}
     </channel>
   </rss>`
