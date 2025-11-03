@@ -1,4 +1,5 @@
 import { notFound } from 'next/navigation'
+import Link from 'next/link'
 import { CustomMDX } from '@/components/mdx'
 import { formatDate, getBlogPosts } from '@/components/utils'
 import { baseUrl } from '@/app/sitemap'
@@ -87,11 +88,24 @@ export default async function Blog({ params }: { params: Promise<{ slug: string 
       <h1 className="title font-semibold text-2xl tracking-tighter">
         {post.metadata.title}
       </h1>
-      <div className="flex justify-between items-center mt-2 mb-8 text-sm">
+      <div className="flex justify-between items-center mt-2 mb-4 text-sm">
         <p className="text-sm text-neutral-600 dark:text-neutral-400">
           {formatDate(post.metadata.publishedAt)}
         </p>
       </div>
+      {post.metadata.tags && post.metadata.tags.length > 0 && (
+        <div className="flex flex-wrap gap-2 mb-8">
+          {post.metadata.tags.map((tag) => (
+            <Link
+              key={tag}
+              href={`/tags/${tag}`}
+              className="px-2 py-1 text-xs rounded bg-neutral-100 dark:bg-neutral-900 text-neutral-700 dark:text-neutral-300 hover:bg-neutral-200 dark:hover:bg-neutral-800 transition-colors"
+            >
+              {tag}
+            </Link>
+          ))}
+        </div>
+      )}
       <article className="prose">
         <CustomMDX source={post.content} />
       </article>

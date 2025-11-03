@@ -6,6 +6,7 @@ type Metadata = {
   publishedAt: string
   summary: string
   image?: string
+  tags?: string[]
 }
 
 function parseFrontmatter(fileContent: string) {
@@ -20,7 +21,17 @@ function parseFrontmatter(fileContent: string) {
     const [key, ...valueArr] = line.split(': ')
     let value = valueArr.join(': ').trim()
     value = value.replace(/^['"](.*)['"]$/, '$1') // Remove quotes
-    metadata[key.trim() as keyof Metadata] = value
+
+    // Parse tags array
+    if (key.trim() === 'tags') {
+      metadata.tags = value
+        .replace(/^\[|\]$/g, '') // Remove brackets
+        .split(',')
+        .map(tag => tag.trim())
+        .filter(tag => tag.length > 0)
+    } else {
+      metadata[key.trim() as keyof Metadata] = value as any
+    }
   })
 
   return { metadata: metadata as Metadata, content }
@@ -51,6 +62,27 @@ function getMDXData(dir: string) {
 
 export function getBlogPosts() {
   return getMDXData(path.join(process.cwd(), 'src', 'app', 'posts'))
+}
+
+export function getAllTags() {
+  const posts = getBlogPosts()
+  const tagsMap = new Map<string, number>()
+
+  posts.forEach((post) => {
+    post.metadata.tags?.forEach((tag) => {
+      tagsMap.set(tag, (tagsMap.get(tag) || 0) + 1)
+    })
+  })
+
+  return Array.from(tagsMap.entries())
+    .map(([tag, count]) => ({ tag, count }))
+    .sort((a, b) => b.count - a.count)
+}
+
+export function getPostsByTag(tag: string) {
+  return getBlogPosts().filter((post) =>
+    post.metadata.tags?.includes(tag)
+  )
 }
 
 export function formatDate(date: string, includeRelative = false) {

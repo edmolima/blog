@@ -5,6 +5,9 @@ const navItems = {
   '/': {
     name: 'home',
   },
+  '/tags': {
+    name: 'tags',
+  },
   'https://www.edmolima.com/about': {
     name: 'about',
   },
