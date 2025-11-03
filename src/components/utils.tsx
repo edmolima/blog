@@ -7,6 +7,7 @@ type Metadata = {
   summary: string
   image?: string
   tags?: string[]
+  slug?: string
 }
 
 function parseFrontmatter(fileContent: string) {
@@ -50,7 +51,8 @@ function getMDXData(dir: string) {
   const mdxFiles = getMDXFiles(dir)
   return mdxFiles.map((file) => {
     const { metadata, content } = readMDXFile(path.join(dir, file))
-    const slug = path.basename(file, path.extname(file))
+    // Use slug from frontmatter if available, otherwise fall back to filename
+    const slug = metadata.slug || path.basename(file, path.extname(file))
 
     return {
       metadata,
@@ -109,7 +111,7 @@ export function formatDate(date: string, includeRelative = false) {
   }
 
   const fullDate = targetDate.toLocaleString('en-us', {
-    month: 'long',
+    month: 'short',
     day: 'numeric',
     year: 'numeric',
   })

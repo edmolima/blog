@@ -142,7 +142,7 @@ export default async function Blog({ params }: { params: Promise<{ slug: string 
           __html: JSON.stringify(breadcrumbSchema),
         }}
       />
-      <h1 className="title font-bold tracking-tight mb-3 md:mb-4" style={{ fontSize: '3rem' }}>
+      <h1 className="title font-bold tracking-tight mb-3 md:mb-4 underline decoration-[rgb(255,111,97)]" style={{ fontSize: '3rem' }}>
         {post.metadata.title}
       </h1>
       <div className="flex justify-between items-center mt-2 mb-4 text-xs md:text-sm">

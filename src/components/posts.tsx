@@ -19,7 +19,7 @@ export function BlogPosts() {
         .map((post) => (
           <Link
             key={post.slug}
-            className="flex flex-col space-y-1 mb-3 md:mb-4"
+            className="flex flex-col space-y-1 mb-3 md:mb-4 no-underline hover:underline hover:decoration-[rgb(255,111,97)]"
             href={`/blog/${post.slug}`}
             role="listitem"
           >
