@@ -47,13 +47,14 @@ export default function RootLayout({
     <html
       lang="en"
       className={cx(
-        'text-black bg-white dark:text-white dark:bg-black',
+        'text-[#2E2E2E] bg-[#F8F8F8] dark:text-[#E6E6E6] dark:bg-[#121212]',
         GeistSans.variable,
         GeistMono.variable
       )}
       suppressHydrationWarning
     >
       <head>
+        <link rel="icon" href="/favicon.svg" />
         <script
           dangerouslySetInnerHTML={{
             __html: `

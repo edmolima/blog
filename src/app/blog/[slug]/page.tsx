@@ -89,7 +89,7 @@ export default async function Blog({ params }: { params: Promise<{ slug: string 
         {post.metadata.title}
       </h1>
       <div className="flex justify-between items-center mt-2 mb-4 text-sm">
-        <p className="text-sm text-neutral-600 dark:text-neutral-400">
+        <p className="text-sm text-[#555555] dark:text-[#B3B3B3]">
           {formatDate(post.metadata.publishedAt)}
         </p>
       </div>
@@ -99,7 +99,7 @@ export default async function Blog({ params }: { params: Promise<{ slug: string 
             <Link
               key={tag}
               href={`/tags/${tag}`}
-              className="px-2 py-1 text-xs rounded bg-neutral-100 dark:bg-neutral-900 text-neutral-700 dark:text-neutral-300 hover:bg-neutral-200 dark:hover:bg-neutral-800 transition-colors"
+              className="no-underline px-2 py-1 text-xs rounded bg-white dark:bg-[#1E1E1E] text-[#2E2E2E] dark:text-[#E6E6E6] hover:bg-[#FFFFFF] dark:hover:bg-[#2A2A2A] transition-colors border border-[#DDDDDD] dark:border-[#333333]"
             >
               {tag}
             </Link>

@@ -45,6 +45,32 @@ html {
   min-width: 360px;
 }
 
+/* Animated underline for links */
+a:not(.no-underline) {
+  text-decoration: none;
+  background-image: linear-gradient(to right, #FF6F61 0%, #FF6F61 100%);
+  background-size: 0% 1px;
+  background-position: 0% 100%;
+  background-repeat: no-repeat;
+  transition: background-size 0.3s ease-in-out;
+}
+
+a:not(.no-underline):hover {
+  background-size: 100% 1px;
+}
+
+nav a {
+  background-image: linear-gradient(to right, #FF6F61 0%, #FF6F61 100%);
+  background-size: 0% 1px;
+  background-position: 0% 100%;
+  background-repeat: no-repeat;
+  transition: background-size 0.3s ease-in-out;
+}
+
+nav a:hover {
+  background-size: 100% 1px;
+}
+
 .prose .anchor {
   @apply absolute invisible no-underline;
 
@@ -96,7 +122,12 @@ html {
 }
 
 .prose p {
-  @apply my-4 text-neutral-800 dark:text-neutral-200;
+  @apply my-4;
+  color: #2E2E2E;
+}
+
+html.dark .prose p {
+  color: #E6E6E6;
 }
 
 .prose h1 {

@@ -18,12 +18,12 @@ export default function TagsPage() {
           <Link
             key={tag}
             href={`/tags/${tag}`}
-            className="group flex items-baseline gap-2 px-3 py-1.5 rounded-lg bg-neutral-100 dark:bg-neutral-900 hover:bg-neutral-200 dark:hover:bg-neutral-800 transition-colors"
+            className="no-underline group flex items-baseline gap-2 px-3 py-1.5 rounded-lg bg-white dark:bg-[#1E1E1E] hover:bg-[#F8F8F8] dark:hover:bg-[#2A2A2A] transition-colors border border-[#DDDDDD] dark:border-[#333333]"
           >
-            <span className="text-neutral-900 dark:text-neutral-100">
+            <span className="text-[#2E2E2E] dark:text-[#E6E6E6]">
               {tag}
             </span>
-            <span className="text-sm text-neutral-600 dark:text-neutral-400">
+            <span className="text-sm text-[#555555] dark:text-[#B3B3B3]">
               ({count})
             </span>
           </Link>

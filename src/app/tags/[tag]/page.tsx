@@ -41,7 +41,7 @@ export default async function TagPage({
       </h1>
       <Link
         href="/tags"
-        className="text-sm text-neutral-600 dark:text-neutral-400 hover:text-neutral-800 dark:hover:text-neutral-200"
+        className="text-sm text-[#555555] dark:text-[#B3B3B3] hover:text-[#2E2E2E] dark:hover:text-[#E6E6E6]"
       >
         ← All tags
       </Link>
@@ -63,10 +63,10 @@ export default async function TagPage({
               href={`/blog/${post.slug}`}
             >
               <div className="w-full flex flex-col md:flex-row space-x-0 md:space-x-2">
-                <p className="text-neutral-600 dark:text-neutral-400 w-[100px] tabular-nums">
+                <p className="text-[#555555] dark:text-[#B3B3B3] w-[100px] tabular-nums">
                   {formatDate(post.metadata.publishedAt, false)}
                 </p>
-                <p className="text-neutral-900 dark:text-neutral-100 tracking-tight">
+                <p className="text-[#2E2E2E] dark:text-[#E6E6E6] tracking-tight">
                   {post.metadata.title}
                 </p>
               </div>
