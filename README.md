@@ -1,36 +1,98 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Edmo Lima - Blog
+
+Personal blog built with Next.js 15, TypeScript, and Tailwind CSS.
+
+🔗 **Live**: [blog.edmolima.com](https://blog.edmolima.com)
+
+## Features
+
+- ✅ **MDX Blog Posts** - Write posts in Markdown with React components
+- ✅ **Dark/Light Mode** - Theme toggle with localStorage persistence
+- ✅ **RSS Feed** - Subscribe at `/rss`
+- ✅ **Sitemap** - SEO-optimized at `/sitemap.xml`
+- ✅ **Type-Safe** - 100% TypeScript with strict mode
+- ✅ **Static Generation** - Fast, pre-rendered pages
+- ✅ **Syntax Highlighting** - Code blocks with sugar-high
 
 ## Getting Started
 
-First, run the development server:
-
 ```bash
-npm run dev
-# or
-yarn dev
-# or
+# Install dependencies
+pnpm install
+
+# Run development server
 pnpm dev
-# or
-bun dev
+
+# Build for production
+pnpm build
+
+# Start production server
+pnpm start
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000)
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Project Structure
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```
+src/
+├── app/
+│   ├── blog/[slug]/     # Dynamic blog post pages
+│   ├── posts/           # MDX blog posts
+│   ├── rss/             # RSS feed generator
+│   ├── sitemap.ts       # Sitemap generator
+│   └── page.tsx         # Home page
+├── components/
+│   ├── nav.tsx          # Navigation with theme toggle
+│   ├── theme-toggle.tsx # Dark/light mode switch
+│   ├── mdx.tsx          # MDX components
+│   ├── posts.tsx        # Blog post list
+│   └── utils.tsx        # Utility functions
+```
 
-## Learn More
+## Adding New Posts
 
-To learn more about Next.js, take a look at the following resources:
+Create a new `.mdx` file in `src/app/posts/`:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```mdx
+---
+title: 'Your Post Title'
+publishedAt: '2024-11-03'
+summary: 'Brief description of your post'
+---
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Your content here...
+```
 
-## Deploy on Vercel
+## Theme System
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+The theme toggle:
+- Saves preference to `localStorage`
+- Respects system preference on first visit
+- Applies `.dark` class to `<html>` element
+- Works with Tailwind's `dark:` variants
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Deployment
+
+Deployed on [Vercel](https://vercel.com):
+
+1. Push to GitHub
+2. Import repository on Vercel
+3. Add custom domain: `blog.edmolima.com`
+4. Configure DNS (CNAME to `cname.vercel-dns.com`)
+
+See [DEPLOYMENT.md](DEPLOYMENT.md) for detailed instructions.
+
+## Tech Stack
+
+- **Framework**: Next.js 15 (App Router)
+- **Language**: TypeScript
+- **Styling**: Tailwind CSS
+- **Content**: MDX with `next-mdx-remote`
+- **Syntax**: `sugar-high`
+- **Fonts**: Geist Sans & Mono
+- **Deployment**: Vercel
+
+## License
+
+MIT
