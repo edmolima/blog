@@ -11,7 +11,7 @@ import { baseUrl } from './sitemap'
 export const metadata: Metadata = {
   metadataBase: new URL(baseUrl),
   title: {
-    default: 'Edmo Lima - Software Engineering Blog',
+    default: 'Looped by Edmo Lima - Software Engineering Blog',
     template: '%s | Edmo Lima',
   },
   description: 'Software engineering insights on architecture, development practices, and building better systems.',
@@ -55,6 +55,10 @@ export default function RootLayout({
     >
       <head>
         <link rel="icon" href="/favicon.svg" />
+  {/* Preconnect to Google Fonts and load Lora */}
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&display=swap" rel="stylesheet" />
         <script
           dangerouslySetInnerHTML={{
             __html: `

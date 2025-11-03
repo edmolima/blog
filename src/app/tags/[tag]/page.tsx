@@ -1,7 +1,7 @@
+import { formatDate, getAllTags, getPostsByTag } from '@/components/utils'
+import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
-import { getAllTags, getPostsByTag, formatDate } from '@/components/utils'
-import type { Metadata } from 'next'
 
 export async function generateStaticParams() {
   const tags = getAllTags()
@@ -63,7 +63,7 @@ export default async function TagPage({
               href={`/blog/${post.slug}`}
             >
               <div className="w-full flex flex-col md:flex-row space-x-0 md:space-x-2">
-                <p className="text-[#555555] dark:text-[#B3B3B3] w-[100px] tabular-nums">
+                <p className="text-[#555555] dark:text-[#B3B3B3] w-[120px] tabular-nums">
                   {formatDate(post.metadata.publishedAt, false)}
                 </p>
                 <p className="text-[#2E2E2E] dark:text-[#E6E6E6] tracking-tight">

@@ -4,15 +4,14 @@ export default function Page() {
   return (
     <section>
       <h1 className="mb-8 text-2xl font-semibold tracking-tighter" style={{ color: '#FF6F61' }}>
-        Edmo Lima
+        Looped by Edmo
       </h1>
       <p className="mb-4">
-        {`Software engineer passionate about building elegant solutions to complex problems.
-        I write about software architecture, development best practices, and the tools that
-        make us more productive. From distributed systems to developer experience, I explore
-        the craft of writing great software.`}
+        {`What I'm learning, what I know, and what I'm learning again.
+        Essays on timeless fundamentals and evolving ideas in software engineering.`}
       </p>
       <div className="my-8">
+        <h2 className="mb-4 text-2xl" style={{ color: '#FF6F61' }}>Articles</h2>
         <BlogPosts />
       </div>
     </section>

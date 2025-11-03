@@ -64,8 +64,8 @@ type CodeProps = React.HTMLAttributes<HTMLElement> & {
 }
 
 function Code({ children, ...props }: CodeProps) {
-  const codeHTML = highlight(children)
-  return <code dangerouslySetInnerHTML={{ __html: codeHTML }} {...props} />
+  // Don't apply syntax highlighting to inline code
+  return <code {...props}>{children}</code>
 }
 
 function slugify(str: string): string {
@@ -85,13 +85,6 @@ function createHeading(level: number) {
     return React.createElement(
       `h${level}`,
       { id: slug },
-      [
-        React.createElement('a', {
-          href: `#${slug}`,
-          key: `link-${slug}`,
-          className: 'anchor',
-        }),
-      ],
       children
     )
   }

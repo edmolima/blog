@@ -1,8 +1,8 @@
-import { notFound } from 'next/navigation'
-import Link from 'next/link'
+import { baseUrl } from '@/app/sitemap'
 import { CustomMDX } from '@/components/mdx'
 import { formatDate, getBlogPosts } from '@/components/utils'
-import { baseUrl } from '@/app/sitemap'
+import Link from 'next/link'
+import { notFound } from 'next/navigation'
 
 export async function generateStaticParams() {
   const posts = getBlogPosts()
@@ -85,7 +85,7 @@ export default async function Blog({ params }: { params: Promise<{ slug: string 
           }),
         }}
       />
-      <h1 className="title font-semibold text-2xl tracking-tighter">
+      <h1 className="title font-bold text-3xl tracking-tight mb-4">
         {post.metadata.title}
       </h1>
       <div className="flex justify-between items-center mt-2 mb-4 text-sm">
