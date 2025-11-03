@@ -2,6 +2,7 @@ import { formatDate, getAllTags, getPostsByTag } from '@/components/utils'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
+import { baseUrl } from '@/app/sitemap'
 
 export async function generateStaticParams() {
   const tags = getAllTags()
@@ -16,9 +17,21 @@ export async function generateMetadata({
   params: Promise<{ tag: string }>
 }): Promise<Metadata> {
   const { tag } = await params
+  const posts = getPostsByTag(tag)
+  const count = posts.length
+
   return {
     title: `Posts tagged "${tag}"`,
-    description: `All posts about ${tag}`,
+    description: `Browse ${count} article${count !== 1 ? 's' : ''} about ${tag}. Software engineering insights and best practices.`,
+    openGraph: {
+      title: `Posts tagged "${tag}" | Edmo Lima`,
+      description: `Browse ${count} article${count !== 1 ? 's' : ''} about ${tag}`,
+      url: `${baseUrl}/tags/${tag}`,
+      type: 'website',
+    },
+    alternates: {
+      canonical: `${baseUrl}/tags/${tag}`,
+    },
   }
 }
 
@@ -39,13 +52,16 @@ export default async function TagPage({
       <h1 className="mb-2 text-2xl font-semibold tracking-tighter">
         Posts tagged "{tag}"
       </h1>
-      <Link
-        href="/tags"
-        className="text-sm text-[#555555] dark:text-[#B3B3B3] hover:text-[#2E2E2E] dark:hover:text-[#E6E6E6]"
-      >
-        ← All tags
-      </Link>
-      <div className="my-8">
+      <nav aria-label="Breadcrumb">
+        <Link
+          href="/tags"
+          className="text-sm text-[#555555] dark:text-[#B3B3B3] hover:text-[#2E2E2E] dark:hover:text-[#E6E6E6]"
+          aria-label="Back to all tags"
+        >
+          ← All tags
+        </Link>
+      </nav>
+      <div className="my-8" role="list" aria-label={`Posts tagged with ${tag}`}>
         {posts
           .sort((a, b) => {
             if (
@@ -61,14 +77,18 @@ export default async function TagPage({
               key={post.slug}
               className="flex flex-col space-y-1 mb-4"
               href={`/blog/${post.slug}`}
+              role="listitem"
             >
               <div className="w-full flex flex-col md:flex-row space-x-0 md:space-x-2">
-                <p className="text-[#555555] dark:text-[#B3B3B3] w-[120px] tabular-nums">
+                <time
+                  className="text-[#555555] dark:text-[#B3B3B3] w-[120px] tabular-nums"
+                  dateTime={post.metadata.publishedAt}
+                >
                   {formatDate(post.metadata.publishedAt, false)}
-                </p>
-                <p className="text-[#2E2E2E] dark:text-[#E6E6E6] tracking-tight">
+                </time>
+                <span className="text-[#2E2E2E] dark:text-[#E6E6E6] tracking-tight">
                   {post.metadata.title}
-                </p>
+                </span>
               </div>
             </Link>
           ))}

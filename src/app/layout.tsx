@@ -15,13 +15,31 @@ export const metadata: Metadata = {
     template: '%s | Edmo Lima',
   },
   description: 'Software engineering insights on architecture, development practices, and building better systems.',
+  keywords: ['software engineering', 'architecture', 'system design', 'development', 'programming', 'algorithms', 'backend', 'frontend'],
+  authors: [{ name: 'Edmo Lima', url: 'https://www.edmolima.com' }],
+  creator: 'Edmo Lima',
   openGraph: {
-    title: 'Edmo Lima',
+    title: 'Looped by Edmo Lima',
     description: 'Software engineering insights on architecture, development practices, and building better systems.',
     url: baseUrl,
-    siteName: 'Edmo Lima',
+    siteName: 'Looped by Edmo Lima',
     locale: 'en_US',
     type: 'website',
+    images: [
+      {
+        url: `${baseUrl}/og?title=${encodeURIComponent('Looped by Edmo Lima')}`,
+        width: 1200,
+        height: 630,
+        alt: 'Looped by Edmo Lima - Software Engineering Blog',
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Looped by Edmo Lima',
+    description: 'Software engineering insights on architecture, development practices, and building better systems.',
+    creator: '@edmolima',
+    images: [`${baseUrl}/og?title=${encodeURIComponent('Looped by Edmo Lima')}`],
   },
   robots: {
     index: true,
@@ -32,6 +50,12 @@ export const metadata: Metadata = {
       'max-video-preview': -1,
       'max-image-preview': 'large',
       'max-snippet': -1,
+    },
+  },
+  alternates: {
+    canonical: baseUrl,
+    types: {
+      'application/rss+xml': `${baseUrl}/rss`,
     },
   },
 }
@@ -54,11 +78,14 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <head>
-        <link rel="icon" href="/favicon.svg" />
-  {/* Preconnect to Google Fonts and load Lora */}
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
-  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&display=swap" rel="stylesheet" />
+        <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+        <link rel="apple-touch-icon" href="/favicon.svg" />
+        <meta name="theme-color" content="#F8F8F8" media="(prefers-color-scheme: light)" />
+        <meta name="theme-color" content="#121212" media="(prefers-color-scheme: dark)" />
+        {/* Preconnect to Google Fonts and load Lora */}
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
+        <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&display=swap" rel="stylesheet" />
         <script
           dangerouslySetInnerHTML={{
             __html: `
@@ -78,7 +105,8 @@ export default function RootLayout({
         />
       </head>
       <body className="antialiased max-w-xl mx-4 mt-4 md:mt-8 lg:mx-auto">
-        <main className="flex-auto min-w-0 mt-4 md:mt-6 flex flex-col px-2 md:px-0">
+        <a href="#main-content" className="skip-link">Skip to main content</a>
+        <main id="main-content" className="flex-auto min-w-0 mt-4 md:mt-6 flex flex-col px-2 md:px-0">
           <Navbar />
           {children}
           <Footer />

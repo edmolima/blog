@@ -48,6 +48,33 @@ html.dark :root {
 
 html {
   min-width: 360px;
+  scroll-behavior: smooth;
+}
+
+/* Skip to main content link for accessibility */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: auto;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  z-index: -999;
+}
+
+.skip-link:focus,
+.skip-link:active {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: auto;
+  height: auto;
+  overflow: visible;
+  z-index: 100;
+  background: #FF6F61;
+  color: white;
+  padding: 8px 16px;
+  text-decoration: none;
 }
 
 /* Apply Lora as the default font for the whole site */
