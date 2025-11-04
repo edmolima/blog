@@ -38,7 +38,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       description,
       type: 'article',
       publishedTime,
-      url: `${baseUrl}/blog/${post.slug}`,
+      url: `${baseUrl}/posts/${post.slug}`,
       siteName: 'Looped by Edmo Lima',
       locale: 'en_US',
       authors: ['Edmo Lima'],
@@ -60,7 +60,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       images: [ogImage],
     },
     alternates: {
-      canonical: `${baseUrl}/blog/${post.slug}`,
+      canonical: `${baseUrl}/posts/${post.slug}`,
     },
   }
 }
@@ -93,7 +93,7 @@ export default async function Blog({ params }: { params: Promise<{ slug: string 
         '@type': 'ListItem',
         position: 3,
         name: post.metadata.title,
-        item: `${baseUrl}/blog/${post.slug}`,
+        item: `${baseUrl}/posts/${post.slug}`,
       },
     ],
   }
@@ -108,7 +108,7 @@ export default async function Blog({ params }: { params: Promise<{ slug: string 
     image: post.metadata.image
       ? `${baseUrl}${post.metadata.image}`
       : `${baseUrl}/og?title=${encodeURIComponent(post.metadata.title)}`,
-    url: `${baseUrl}/blog/${post.slug}`,
+    url: `${baseUrl}/posts/${post.slug}`,
     author: {
       '@type': 'Person',
       name: 'Edmo Lima',
@@ -120,7 +120,7 @@ export default async function Blog({ params }: { params: Promise<{ slug: string 
     },
     mainEntityOfPage: {
       '@type': 'WebPage',
-      '@id': `${baseUrl}/blog/${post.slug}`,
+      '@id': `${baseUrl}/posts/${post.slug}`,
     },
     keywords: post.metadata.tags?.join(', '),
     articleBody: post.content.substring(0, 500),

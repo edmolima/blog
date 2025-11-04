@@ -20,7 +20,7 @@ export function BlogPosts() {
           <Link
             key={post.slug}
             className="flex flex-col space-y-1 mb-3 md:mb-4 no-underline hover:underline hover:decoration-[rgb(255,111,97)]"
-            href={`/blog/${post.slug}`}
+            href={`/posts/${post.slug}`}
             role="listitem"
           >
             <div className="w-full flex flex-col md:flex-row md:items-baseline space-x-0 md:space-x-2">

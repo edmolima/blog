@@ -15,10 +15,10 @@ export async function GET(): Promise<Response> {
       (post) =>
         `<item>
           <title>${escapeXml(post.metadata.title)}</title>
-          <link>${baseUrl}/blog/${post.slug}</link>
+          <link>${baseUrl}/posts/${post.slug}</link>
           <description>${escapeXml(post.metadata.summary)}</description>
           <pubDate>${new Date(post.metadata.publishedAt).toUTCString()}</pubDate>
-          <guid isPermaLink="true">${baseUrl}/blog/${post.slug}</guid>
+          <guid isPermaLink="true">${baseUrl}/posts/${post.slug}</guid>
           <author>noreply@edmolima.com (Edmo Lima)</author>
           ${post.metadata.tags ? post.metadata.tags.map(tag => `<category>${escapeXml(tag)}</category>`).join('\n          ') : ''}
         </item>`

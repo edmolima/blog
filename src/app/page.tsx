@@ -20,7 +20,7 @@ export default function Page() {
       '@type': 'BlogPosting',
       headline: post.metadata.title,
       datePublished: post.metadata.publishedAt,
-      url: `${baseUrl}/blog/${post.slug}`,
+      url: `${baseUrl}/posts/${post.slug}`,
       author: {
         '@type': 'Person',
         name: 'Edmo Lima',

@@ -1,8 +1,8 @@
+import { baseUrl } from '@/app/sitemap'
 import { formatDate, getAllTags, getPostsByTag } from '@/components/utils'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
-import { baseUrl } from '@/app/sitemap'
 
 export async function generateStaticParams() {
   const tags = getAllTags()
@@ -76,7 +76,7 @@ export default async function TagPage({
             <Link
               key={post.slug}
               className="flex flex-col space-y-1 mb-4"
-              href={`/blog/${post.slug}`}
+              href={`/posts/${post.slug}`}
               role="listitem"
             >
               <div className="w-full flex flex-col md:flex-row space-x-0 md:space-x-2">
