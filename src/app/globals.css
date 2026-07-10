@@ -452,6 +452,30 @@ html.dark .prose table td {
   text-wrap: balance;
 }
 
+.eyebrow {
+  display: inline-block;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  font-weight: 600;
+}
+
+.post-title {
+  font-size: clamp(2.25rem, 6vw, 3.5rem);
+  line-height: 1.1;
+}
+
+.deck {
+  font-size: 1.125rem;
+  line-height: 1.6;
+}
+
+@media (min-width: 768px) {
+  .deck {
+    font-size: 1.25rem;
+  }
+}
+
 /* Use Lora for headings */
 h1,
 .prose h1,
