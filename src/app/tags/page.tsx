@@ -21,7 +21,7 @@ export default function TagsPage() {
   const tags = getAllTags()
 
   return (
-    <section>
+    <section className="max-w-xl">
       <h1 className="mb-8 text-2xl font-semibold tracking-tighter">Tags</h1>
       <nav aria-label="Blog tags">
         <div className="flex flex-wrap gap-4" role="list">

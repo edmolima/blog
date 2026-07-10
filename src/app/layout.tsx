@@ -104,7 +104,7 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className="antialiased max-w-xl mx-4 mt-4 md:mt-8 lg:mx-auto">
+      <body className="antialiased max-w-2xl mx-4 mt-4 md:mt-8 lg:mx-auto">
         <a href="#main-content" className="skip-link">Skip to main content</a>
         <main id="main-content" className="flex-auto min-w-0 mt-4 md:mt-6 flex flex-col px-2 md:px-0">
           <Navbar />

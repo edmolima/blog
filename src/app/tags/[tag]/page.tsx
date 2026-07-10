@@ -48,7 +48,7 @@ export default async function TagPage({
   }
 
   return (
-    <section>
+    <section className="max-w-xl">
       <h1 className="mb-2 text-2xl font-semibold tracking-tighter">
         Posts tagged "{tag}"
       </h1>
