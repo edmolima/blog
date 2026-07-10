@@ -1,4 +1,4 @@
-import { getAllTags, getBlogPosts } from '@/components/utils'
+import { getAllTags, getBlogPosts, pieceUrl } from '@/components/utils'
 import type { MetadataRoute } from 'next'
 
 export const baseUrl = 'https://blog.edmolima.com'
@@ -16,7 +16,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     : new Date().toISOString().split('T')[0]
 
   const blogs = allPosts.map((post) => ({
-    url: `${baseUrl}/posts/${post.slug}`,
+    url: `${baseUrl}${pieceUrl(post)}`,
     lastModified: post.metadata.publishedAt,
     changeFrequency: 'monthly' as const,
     priority: 0.7,

@@ -1,6 +1,8 @@
 import fs from 'fs'
 import path from 'path'
 
+export type PieceType = 'essay' | 'note' | 'fragment' | 'definition'
+
 type Metadata = {
   title: string
   publishedAt: string
@@ -12,6 +14,14 @@ type Metadata = {
   imageHeight?: string
   tags?: string[]
   slug?: string
+  type?: PieceType
+  pos?: string
+}
+
+export type Piece = {
+  metadata: Metadata
+  slug: string
+  content: string
 }
 
 function parseFrontmatter(fileContent: string) {
@@ -67,7 +77,26 @@ function getMDXData(dir: string) {
 }
 
 export function getBlogPosts() {
-  return getMDXData(path.join(process.cwd(), 'src', 'app', 'posts'))
+  return getMDXData(path.join(process.cwd(), 'content'))
+}
+
+const TYPE_TO_SEGMENT: Record<PieceType, string> = {
+  essay: 'essays',
+  note: 'notes',
+  fragment: 'fragments',
+  definition: 'definitions',
+}
+
+export function pieceType(piece: { metadata: Metadata }): PieceType {
+  return piece.metadata.type ?? 'essay'
+}
+
+export function pieceUrl(piece: { metadata: Metadata; slug: string }): string {
+  return `/${TYPE_TO_SEGMENT[pieceType(piece)]}/${piece.slug}`
+}
+
+export function getPiecesByType(type: PieceType) {
+  return getBlogPosts().filter((p) => pieceType(p) === type)
 }
 
 export function getAllTags() {

@@ -7,6 +7,9 @@
 }
 
 :root {
+  /* Klein Blue accent; lifts to a brighter Klein in dark mode for contrast on navy */
+  --accent: #002FA7;
+
   --sh-class: #60a5fa;
   --sh-identifier: #e2e8f0;
   --sh-sign: #94a3b8;
@@ -16,6 +19,10 @@
   --sh-jsxliterals: #a78bfa;
   --sh-property: #fb923c;
   --sh-entity: #fb923c;
+}
+
+html.dark {
+  --accent: #6C8CFF;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -83,13 +90,15 @@ html, body {
   font-feature-settings: 'kern' 1, 'liga' 1, 'calt' 1;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  hanging-punctuation: first last;
   font-size: 16px;
 }
 
 /* Animated underline for links */
 a:not(.no-underline) {
   text-decoration: none;
-  background-image: linear-gradient(to right, #002FA7 0%, #002FA7 100%);
+  background-image: linear-gradient(to right, var(--accent) 0%, var(--accent) 100%);
   background-size: 0% 1px;
   background-position: 0% 100%;
   background-repeat: no-repeat;
@@ -120,7 +129,7 @@ a:not(.no-underline):hover {
 }
 
 nav a {
-  background-image: linear-gradient(to right, #002FA7 0%, #002FA7 100%);
+  background-image: linear-gradient(to right, var(--accent) 0%, var(--accent) 100%);
   background-size: 0% 1px;
   background-position: 0% 100%;
   background-repeat: no-repeat;
@@ -146,7 +155,14 @@ nav a:hover {
 }
 
 .prose a {
-  @apply underline transition-all decoration-neutral-400 dark:decoration-neutral-600 underline-offset-2 decoration-[0.1em];
+  @apply underline transition-all underline-offset-2;
+  text-decoration-color: color-mix(in srgb, var(--accent) 45%, transparent);
+  text-decoration-thickness: 0.08em;
+}
+
+.prose a:hover {
+  text-decoration-color: var(--accent);
+  color: var(--accent);
 }
 
 .prose .anchor:after {
@@ -257,23 +273,33 @@ html.dark .prose code {
 }
 
 .prose p {
-  margin-top: 1.375rem;
-  margin-bottom: 1.375rem;
+  margin: 0 0 1.4rem;
   color: #141B34;
   font-size: 1.25rem; /* 20px at 16px root */
-  line-height: 1.75;
+  line-height: 1.65;
+  text-wrap: pretty;
 }
 
 @media (min-width: 640px) {
   .prose p {
-    margin-top: 1.5rem;
-    margin-bottom: 1.5rem;
-    line-height: 1.8;
+    margin-bottom: 1.55rem;
   }
 }
 
 html.dark .prose p {
   color: #E8EAF3;
+}
+
+/* Editorial drop cap on the opening paragraph — essays only */
+.prose-essay > p:first-of-type::first-letter {
+  float: left;
+  font-family: 'Newsreader', Georgia, serif;
+  font-weight: 500;
+  font-size: 3.5em;
+  line-height: 0.78;
+  padding-right: 0.09em;
+  margin-top: 0.04em;
+  color: var(--accent);
 }
 
 .prose h1 {
@@ -287,22 +313,30 @@ html.dark .prose p {
 }
 
 .prose h2 {
-  @apply text-xl font-semibold tracking-tight mt-8 mb-3;
+  @apply text-2xl font-semibold tracking-tight;
+  margin-top: 3rem;
+  margin-bottom: 0.75rem;
+  line-height: 1.2;
+  text-wrap: balance;
 }
 
 @media (min-width: 640px) {
   .prose h2 {
-    @apply text-2xl mt-8;
+    margin-top: 3.5rem;
   }
 }
 
 .prose h3 {
-  @apply text-lg font-normal tracking-tight mt-5 mb-2;
+  @apply text-lg font-semibold tracking-tight;
+  margin-top: 2rem;
+  margin-bottom: 0.5rem;
+  line-height: 1.25;
+  text-wrap: balance;
 }
 
 @media (min-width: 640px) {
   .prose h3 {
-    @apply text-xl mt-6;
+    @apply text-xl;
   }
 }
 
@@ -318,6 +352,10 @@ html.dark .prose p {
 
 .prose strong {
   @apply font-medium;
+}
+
+.prose li::marker {
+  color: var(--accent);
 }
 
 .prose ul {
@@ -338,7 +376,7 @@ html.dark .prose p {
   margin-top: 0.5rem;
   margin-bottom: 0.5rem;
   font-size: 1.25rem; /* 20px */
-  line-height: 1.7;
+  line-height: 1.65;
 }
 
 .prose ol {
@@ -359,27 +397,35 @@ html.dark .prose p {
   margin-top: 0.5rem;
   margin-bottom: 0.5rem;
   font-size: 1.25rem; /* 20px */
-  line-height: 1.7;
+  line-height: 1.65;
 }
 
 .prose blockquote {
-  @apply border-l-4 pl-3 my-4;
-  border-left-color: #94a3b8;
+  border-left: 2px solid var(--accent);
+  padding-left: 1.25rem;
+  margin: 2rem 0;
   font-style: italic;
-  color: #475569;
-  font-size: 0.95rem;
+  font-size: 1.375rem;
+  line-height: 1.5;
+  color: #141B34;
+  text-wrap: pretty;
+}
+
+.prose blockquote p {
+  font-size: inherit;
+  line-height: inherit;
+  color: inherit;
 }
 
 @media (min-width: 640px) {
   .prose blockquote {
-    @apply pl-4 my-6;
-    font-size: 1rem;
+    padding-left: 1.5rem;
+    margin: 2.5rem 0;
   }
 }
 
 html.dark .prose blockquote {
-  border-left-color: #64748b;
-  color: #94a3b8;
+  color: #E8EAF3;
 }
 
 .prose > :first-child {
@@ -460,8 +506,61 @@ html.dark .prose table td {
 }
 
 .post-title {
-  font-size: clamp(2.25rem, 6vw, 3.5rem);
-  line-height: 1.1;
+  font-size: clamp(2.5rem, 6vw, 3.75rem);
+  line-height: 1.06;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+/* Note: smaller, utilitarian title */
+.note-title {
+  font-family: 'Newsreader', 'Palatino Linotype', 'Book Antiqua', Georgia, serif;
+  font-size: clamp(1.875rem, 4vw, 2.5rem);
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+/* Definition: term set as a large display word */
+.definition-term {
+  font-family: 'Newsreader', 'Palatino Linotype', 'Book Antiqua', Georgia, serif;
+  font-size: clamp(2.75rem, 8vw, 4.5rem);
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.definition-head .eyebrow {
+  display: block;
+  margin-bottom: 0.25rem;
+}
+
+/* The primary sense reads larger, like a lede */
+.prose-definition > p:first-of-type {
+  font-size: 1.5rem;
+  line-height: 1.5;
+}
+
+/* Fragment: the text is the display; no chrome */
+.prose-fragment {
+  font-family: 'Newsreader', 'Palatino Linotype', 'Book Antiqua', Georgia, serif;
+  font-size: clamp(1.6rem, 3.5vw, 2.125rem);
+  line-height: 1.35;
+  color: #141B34;
+  text-wrap: pretty;
+  margin-top: 2rem;
+}
+
+html.dark .prose-fragment {
+  color: #E8EAF3;
+}
+
+.prose-fragment p {
+  margin: 0 0 1rem;
+}
+
+.prose-fragment p:last-child {
+  margin-bottom: 0;
 }
 
 .hero-figure {

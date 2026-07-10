@@ -1,5 +1,5 @@
 import { baseUrl } from '@/app/sitemap'
-import { formatDate, getAllTags, getPostsByTag } from '@/components/utils'
+import { formatDate, getAllTags, getPostsByTag, pieceUrl } from '@/components/utils'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
@@ -76,7 +76,7 @@ export default async function TagPage({
             <Link
               key={post.slug}
               className="flex flex-col space-y-1 mb-4"
-              href={`/posts/${post.slug}`}
+              href={pieceUrl(post)}
               role="listitem"
             >
               <div className="w-full flex flex-col md:flex-row space-x-0 md:space-x-2">

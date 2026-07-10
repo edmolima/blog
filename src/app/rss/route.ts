@@ -1,5 +1,5 @@
 import { baseUrl } from '@/app/sitemap'
-import { getBlogPosts } from '@/components/utils'
+import { getBlogPosts, pieceUrl } from '@/components/utils'
 
 export async function GET(): Promise<Response> {
   const allBlogs = getBlogPosts()
@@ -15,10 +15,10 @@ export async function GET(): Promise<Response> {
       (post) =>
         `<item>
           <title>${escapeXml(post.metadata.title)}</title>
-          <link>${baseUrl}/posts/${post.slug}</link>
+          <link>${baseUrl}${pieceUrl(post)}</link>
           <description>${escapeXml(post.metadata.summary)}</description>
           <pubDate>${new Date(post.metadata.publishedAt).toUTCString()}</pubDate>
-          <guid isPermaLink="true">${baseUrl}/posts/${post.slug}</guid>
+          <guid isPermaLink="true">${baseUrl}${pieceUrl(post)}</guid>
           <author>noreply@edmolima.com (Edmo Lima)</author>
           ${post.metadata.tags ? post.metadata.tags.map(tag => `<category>${escapeXml(tag)}</category>`).join('\n          ') : ''}
         </item>`

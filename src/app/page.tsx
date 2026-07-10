@@ -1,4 +1,4 @@
-import { getBlogPosts } from '@/components/utils'
+import { getBlogPosts, pieceUrl } from '@/components/utils'
 import { BlogPosts } from '../components/posts'
 import { baseUrl } from './sitemap'
 
@@ -20,7 +20,7 @@ export default function Page() {
       '@type': 'BlogPosting',
       headline: post.metadata.title,
       datePublished: post.metadata.publishedAt,
-      url: `${baseUrl}/posts/${post.slug}`,
+      url: `${baseUrl}${pieceUrl(post)}`,
       author: {
         '@type': 'Person',
         name: 'Edmo Lima',
