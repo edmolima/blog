@@ -58,19 +58,21 @@ export default function Page() {
           __html: JSON.stringify(blogSchema),
         }}
       />
-      <section aria-label="Main content">
-        <h1 className="mb-6 md:mb-8 font-semibold tracking-wide" style={{ color: '#FF6F61', fontSize: '4rem' }}>
-          Looped by Edmo
-        </h1>
-        <p className="mb-4 text-base md:text-lg leading-relaxed">
-          {`What I'm learning, what I know, and what I'm learning again.
-          Essays on timeless fundamentals and evolving ideas in software engineering.`}
-        </p>
-        <div className="my-6 md:my-8">
-          <h2 className="mb-3 md:mb-4 text-xl md:text-2xl underline decoration-black dark:decoration-white decoration-1 underline-offset-5" style={{ color: '#FF6F61' }}>Articles</h2>
-          <BlogPosts />
-        </div>
-      </section>
+      <div className="max-w-xl">
+        <section aria-label="Main content">
+          <h1 className="mb-6 md:mb-8 font-semibold tracking-wide" style={{ color: '#FF6F61', fontSize: '4rem' }}>
+            Looped by Edmo
+          </h1>
+          <p className="mb-4 text-base md:text-lg leading-relaxed">
+            {`What I'm learning, what I know, and what I'm learning again.
+            Essays on timeless fundamentals and evolving ideas in software engineering.`}
+          </p>
+          <div className="my-6 md:my-8">
+            <h2 className="mb-3 md:mb-4 text-xl md:text-2xl underline decoration-black dark:decoration-white decoration-1 underline-offset-5" style={{ color: '#FF6F61' }}>Articles</h2>
+            <BlogPosts />
+          </div>
+        </section>
+      </div>
     </>
   )
 }

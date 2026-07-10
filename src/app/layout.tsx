@@ -71,7 +71,7 @@ export default function RootLayout({
     <html
       lang="en"
       className={cx(
-        'text-[#2E2E2E] bg-[#F8F8F8] dark:text-[#E6E6E6] dark:bg-[#121212]',
+        'text-[#2E2E2E] bg-[#F5F2E9] dark:text-[#E6E6E6] dark:bg-[#121212]',
         GeistSans.variable,
         GeistMono.variable
       )}
@@ -80,7 +80,7 @@ export default function RootLayout({
       <head>
         <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
         <link rel="apple-touch-icon" href="/favicon.svg" />
-        <meta name="theme-color" content="#F8F8F8" media="(prefers-color-scheme: light)" />
+        <meta name="theme-color" content="#F5F2E9" media="(prefers-color-scheme: light)" />
         <meta name="theme-color" content="#121212" media="(prefers-color-scheme: dark)" />
         {/* Preconnect to Google Fonts and load Lora */}
         <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -104,7 +104,7 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className="antialiased max-w-xl mx-4 mt-4 md:mt-8 lg:mx-auto">
+      <body className="antialiased max-w-2xl mx-4 mt-4 md:mt-8 lg:mx-auto">
         <a href="#main-content" className="skip-link">Skip to main content</a>
         <main id="main-content" className="flex-auto min-w-0 mt-4 md:mt-6 flex flex-col px-2 md:px-0">
           <Navbar />
