@@ -6,6 +6,10 @@ type Metadata = {
   publishedAt: string
   summary: string
   image?: string
+  imageAlt?: string
+  imageCaption?: string
+  imageWidth?: string
+  imageHeight?: string
   tags?: string[]
   slug?: string
 }

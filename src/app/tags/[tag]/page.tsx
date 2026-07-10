@@ -55,7 +55,7 @@ export default async function TagPage({
       <nav aria-label="Breadcrumb">
         <Link
           href="/tags"
-          className="text-sm text-[#555555] dark:text-[#B3B3B3] hover:text-[#2E2E2E] dark:hover:text-[#E6E6E6]"
+          className="text-sm text-[#4C5470] dark:text-[#A4AAC2] hover:text-[#141B34] dark:hover:text-[#E8EAF3]"
           aria-label="Back to all tags"
         >
           ← All tags
@@ -81,12 +81,12 @@ export default async function TagPage({
             >
               <div className="w-full flex flex-col md:flex-row space-x-0 md:space-x-2">
                 <time
-                  className="text-[#555555] dark:text-[#B3B3B3] w-[120px] tabular-nums"
+                  className="text-[#4C5470] dark:text-[#A4AAC2] w-[120px] tabular-nums"
                   dateTime={post.metadata.publishedAt}
                 >
                   {formatDate(post.metadata.publishedAt, false)}
                 </time>
-                <span className="text-[#2E2E2E] dark:text-[#E6E6E6] tracking-tight">
+                <span className="text-[#141B34] dark:text-[#E8EAF3] tracking-tight">
                   {post.metadata.title}
                 </span>
               </div>

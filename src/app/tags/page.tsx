@@ -33,10 +33,10 @@ export default function TagsPage() {
               role="listitem"
               aria-label={`View ${count} post${count !== 1 ? 's' : ''} tagged with ${tag}`}
             >
-              <span className="text-[#2E2E2E] dark:text-[#E6E6E6]">
+              <span className="text-[#141B34] dark:text-[#E8EAF3]">
                 {tag}
               </span>
-              <span className="text-sm text-[#555555] dark:text-[#B3B3B3]" aria-hidden="true">
+              <span className="text-sm text-[#4C5470] dark:text-[#A4AAC2]" aria-hidden="true">
                 ({count})
               </span>
             </Link>

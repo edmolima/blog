@@ -2,7 +2,7 @@
 @variant dark (&:where(.dark, .dark *));
 
 ::selection {
-  background-color: rgba(255, 111, 97, 0.15);
+  background-color: rgba(0, 47, 167, 0.15);
   color: inherit;
 }
 
@@ -71,31 +71,25 @@ html {
   height: auto;
   overflow: visible;
   z-index: 100;
-  background: #FF6F61;
+  background: #002FA7;
   color: white;
   padding: 8px 16px;
   text-decoration: none;
 }
 
-/* Apply Source Serif 4 as the default font for the whole site */
+/* Apply Newsreader as the default font for the whole site */
 html, body {
-  font-family: 'Source Serif 4', 'Palatino Linotype', 'Book Antiqua', 'New York', 'DejaVu serif', Georgia, serif;
+  font-family: 'Newsreader', 'Palatino Linotype', 'Book Antiqua', 'New York', 'DejaVu serif', Georgia, serif;
   font-feature-settings: 'kern' 1, 'liga' 1, 'calt' 1;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   font-size: 16px;
 }
 
-@media (min-width: 768px) {
-  html, body {
-    font-size: 18px;
-  }
-}
-
 /* Animated underline for links */
 a:not(.no-underline) {
   text-decoration: none;
-  background-image: linear-gradient(to right, #FF6F61 0%, #FF6F61 100%);
+  background-image: linear-gradient(to right, #002FA7 0%, #002FA7 100%);
   background-size: 0% 1px;
   background-position: 0% 100%;
   background-repeat: no-repeat;
@@ -126,7 +120,7 @@ a:not(.no-underline):hover {
 }
 
 nav a {
-  background-image: linear-gradient(to right, #FF6F61 0%, #FF6F61 100%);
+  background-image: linear-gradient(to right, #002FA7 0%, #002FA7 100%);
   background-size: 0% 1px;
   background-position: 0% 100%;
   background-repeat: no-repeat;
@@ -263,20 +257,23 @@ html.dark .prose code {
 }
 
 .prose p {
-  @apply my-3;
-  color: #2E2E2E;
-  line-height: 1.7;
+  margin-top: 1.375rem;
+  margin-bottom: 1.375rem;
+  color: #141B34;
+  font-size: 1.25rem; /* 20px at 16px root */
+  line-height: 1.75;
 }
 
 @media (min-width: 640px) {
   .prose p {
-    @apply my-4;
+    margin-top: 1.5rem;
+    margin-bottom: 1.5rem;
     line-height: 1.8;
   }
 }
 
 html.dark .prose p {
-  color: #E6E6E6;
+  color: #E8EAF3;
 }
 
 .prose h1 {
@@ -290,7 +287,7 @@ html.dark .prose p {
 }
 
 .prose h2 {
-  @apply text-xl font-normal tracking-tight mt-6 mb-3;
+  @apply text-xl font-semibold tracking-tight mt-8 mb-3;
 }
 
 @media (min-width: 640px) {
@@ -340,6 +337,8 @@ html.dark .prose p {
 .prose ul li {
   margin-top: 0.5rem;
   margin-bottom: 0.5rem;
+  font-size: 1.25rem; /* 20px */
+  line-height: 1.7;
 }
 
 .prose ol {
@@ -359,6 +358,8 @@ html.dark .prose p {
 .prose ol li {
   margin-top: 0.5rem;
   margin-bottom: 0.5rem;
+  font-size: 1.25rem; /* 20px */
+  line-height: 1.7;
 }
 
 .prose blockquote {
@@ -382,9 +383,7 @@ html.dark .prose blockquote {
 }
 
 .prose > :first-child {
-  /* Override removing top margin, causing layout shift */
-  margin-top: 1.25em !important;
-  margin-bottom: 1.25em !important;
+  margin-top: 0 !important;
 }
 
 pre::-webkit-scrollbar {
@@ -465,22 +464,38 @@ html.dark .prose table td {
   line-height: 1.1;
 }
 
-.deck {
-  font-size: 1.125rem;
-  line-height: 1.6;
+.hero-figure {
+  margin: 0;
 }
 
-@media (min-width: 768px) {
-  .deck {
-    font-size: 1.25rem;
+.hero-figure img {
+  width: 100%;
+  height: auto;
+  border-radius: 0.5rem;
+}
+
+@media (min-width: 640px) {
+  .hero-figure img {
+    border-radius: 0.75rem;
   }
 }
 
-/* Use Source Serif 4 for headings */
+.hero-caption {
+  margin-top: 0.75rem;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: #4C5470;
+}
+
+html.dark .hero-caption {
+  color: #A4AAC2;
+}
+
+/* Use Newsreader for headings */
 h1,
 .prose h1,
 .title {
-  font-family: 'Source Serif 4', 'Palatino Linotype', 'Book Antiqua', 'New York', 'DejaVu serif', Georgia, serif;
+  font-family: 'Newsreader', 'Palatino Linotype', 'Book Antiqua', 'New York', 'DejaVu serif', Georgia, serif;
   font-feature-settings: 'kern' 1, 'liga' 1;
 }
 

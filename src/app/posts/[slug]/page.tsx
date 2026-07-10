@@ -1,6 +1,7 @@
 import { baseUrl } from '@/app/sitemap'
 import { CustomMDX } from '@/components/mdx'
-import { getBlogPosts } from '@/components/utils'
+import { formatDate, getBlogPosts } from '@/components/utils'
+import Image from 'next/image'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 
@@ -73,6 +74,23 @@ export default async function Blog({ params }: { params: Promise<{ slug: string 
     notFound()
   }
 
+  const postTags = post.metadata.tags ?? []
+  const related = getBlogPosts()
+    .filter((p) => p.slug !== post.slug)
+    .map((p) => ({
+      post: p,
+      shared: (p.metadata.tags ?? []).filter((t) => postTags.includes(t)).length,
+    }))
+    .sort((a, b) => {
+      if (b.shared !== a.shared) return b.shared - a.shared
+      return (
+        new Date(b.post.metadata.publishedAt).getTime() -
+        new Date(a.post.metadata.publishedAt).getTime()
+      )
+    })
+    .slice(0, 3)
+    .map((r) => r.post)
+
   const breadcrumbSchema = {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
@@ -126,6 +144,16 @@ export default async function Blog({ params }: { params: Promise<{ slug: string 
     articleBody: post.content.substring(0, 500),
   }
 
+  const postUrl = `${baseUrl}/posts/${post.slug}`
+  const shareOnX = `https://twitter.com/intent/tweet?text=${encodeURIComponent(
+    post.metadata.title
+  )}&url=${encodeURIComponent(postUrl)}`
+  const shareOnLinkedIn = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(
+    postUrl
+  )}`
+  const heroWidth = Number(post.metadata.imageWidth ?? '1200')
+  const heroHeight = Number(post.metadata.imageHeight ?? '800')
+
   return (
     <section>
       <script
@@ -142,51 +170,103 @@ export default async function Blog({ params }: { params: Promise<{ slug: string 
           __html: JSON.stringify(breadcrumbSchema),
         }}
       />
-      <header className="mb-8 md:mb-10">
+      <header>
         {post.metadata.tags && post.metadata.tags.length > 0 && (
           <Link
             href={`/tags/${post.metadata.tags[0]}`}
-            className="no-underline eyebrow text-[#FF6F61]"
+            className="no-underline eyebrow text-[#002FA7]"
             aria-label={`View posts tagged with ${post.metadata.tags[0]}`}
           >
             {post.metadata.tags[0]}
           </Link>
         )}
-        <h1 className="title post-title font-medium tracking-tight mt-2 mb-4">
+        <h1 className="title post-title font-medium tracking-tight mt-3">
           {post.metadata.title}
         </h1>
-        {post.metadata.summary && (
-          <p className="deck text-[#555555] dark:text-[#B3B3B3]">
-            {post.metadata.summary}
-          </p>
-        )}
-        <div className="mt-5 md:mt-6 pb-4 border-b border-black/10 dark:border-white/10 text-sm text-[#555555] dark:text-[#B3B3B3]">
-          <span>Edmo Lima</span>
-          <span aria-hidden="true"> · </span>
-          <time dateTime={post.metadata.publishedAt}>
-            {new Date(post.metadata.publishedAt).toLocaleString('pt-BR', { month: 'long', year: 'numeric' })}
-          </time>
-        </div>
+        <time
+          dateTime={post.metadata.publishedAt}
+          className="block mt-4 md:mt-5 text-sm text-[#4C5470] dark:text-[#A4AAC2]"
+        >
+          {formatDate(post.metadata.publishedAt, false)}
+        </time>
       </header>
-      <article className="prose">
+      {post.metadata.image && (
+        <figure className="hero-figure mt-8 md:mt-10">
+          <Image
+            src={post.metadata.image}
+            width={heroWidth}
+            height={heroHeight}
+            alt={post.metadata.imageAlt ?? post.metadata.title}
+            priority
+            sizes="(max-width: 672px) 100vw, 672px"
+            className="w-full h-auto"
+          />
+          {post.metadata.imageCaption && (
+            <figcaption className="hero-caption">
+              {post.metadata.imageCaption}
+            </figcaption>
+          )}
+        </figure>
+      )}
+      <article className="prose mt-10 md:mt-14">
         <CustomMDX source={post.content} />
       </article>
-      {post.metadata.tags && post.metadata.tags.length > 0 && (
-        <div className="mt-10 pt-6 border-t border-black/10 dark:border-white/10 text-sm" role="list" aria-label="Post tags">
-          <span className="text-[#555555] dark:text-[#B3B3B3]">tags: </span>
-          {post.metadata.tags.map((tag, index) => (
-            <span key={tag} role="listitem">
-              <Link
-                href={`/tags/${tag}`}
-                className="text-[#2E2E2E] dark:text-[#E6E6E6] hover:underline hover:decoration-[rgb(255,111,97)]"
-                aria-label={`View posts tagged with ${tag}`}
-              >
-                {tag}
-              </Link>
-              {index < (post.metadata.tags?.length ?? 0) - 1 && <span className="text-[#555555] dark:text-[#B3B3B3]">, </span>}
-            </span>
-          ))}
-        </div>
+      <div className="mt-12 md:mt-16">
+        <Link
+          href="/"
+          className="no-underline text-[#002FA7] font-medium hover:underline underline-offset-4"
+        >
+          Read more essays &rarr;
+        </Link>
+      </div>
+      <div className="mt-8 md:mt-10 flex items-center gap-3">
+        <span className="eyebrow text-[#4C5470] dark:text-[#A4AAC2]">Share</span>
+        <a
+          href={shareOnX}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Share on X"
+          className="no-underline inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#141B34]/15 dark:border-white/15 text-[#141B34] dark:text-[#E8EAF3] hover:border-[#002FA7] hover:text-[#002FA7] transition-colors"
+        >
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231 5.451-6.231zm-1.161 17.52h1.833L7.084 4.126H5.117l11.966 15.644z" />
+          </svg>
+        </a>
+        <a
+          href={shareOnLinkedIn}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Share on LinkedIn"
+          className="no-underline inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#141B34]/15 dark:border-white/15 text-[#141B34] dark:text-[#E8EAF3] hover:border-[#002FA7] hover:text-[#002FA7] transition-colors"
+        >
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 1 1 0-4.124 2.062 2.062 0 0 1 0 4.124zM7.119 20.452H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.225 0z" />
+          </svg>
+        </a>
+      </div>
+      {related.length > 0 && (
+        <aside
+          className="mt-14 md:mt-16 pt-8 md:pt-10 border-t border-[#141B34]/10 dark:border-white/10"
+          aria-label="Related content"
+        >
+          <h2 className="eyebrow text-[#4C5470] dark:text-[#A4AAC2] mb-5">
+            Related content
+          </h2>
+          <ul className="flex flex-col gap-5">
+            {related.map((r) => (
+              <li key={r.slug}>
+                <Link href={`/posts/${r.slug}`} className="no-underline group flex flex-col gap-1">
+                  <span className="text-base md:text-lg text-[#141B34] dark:text-[#E8EAF3] group-hover:text-[#002FA7] transition-colors">
+                    {r.metadata.title}
+                  </span>
+                  <time dateTime={r.metadata.publishedAt} className="text-sm text-[#4C5470] dark:text-[#A4AAC2]">
+                    {formatDate(r.metadata.publishedAt, false)}
+                  </time>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </aside>
       )}
     </section>
   )

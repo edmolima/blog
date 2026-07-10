@@ -71,7 +71,7 @@ export default function RootLayout({
     <html
       lang="en"
       className={cx(
-        'text-[#2E2E2E] bg-[#F5F2E9] dark:text-[#E6E6E6] dark:bg-[#121212]',
+        'text-[#141B34] bg-[#F5F2E9] dark:text-[#E8EAF3] dark:bg-[#0A0F24]',
         GeistSans.variable,
         GeistMono.variable
       )}
@@ -81,11 +81,11 @@ export default function RootLayout({
         <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
         <link rel="apple-touch-icon" href="/favicon.svg" />
         <meta name="theme-color" content="#F5F2E9" media="(prefers-color-scheme: light)" />
-        <meta name="theme-color" content="#121212" media="(prefers-color-scheme: dark)" />
-        {/* Preconnect to Google Fonts and load Source Serif 4 */}
+        <meta name="theme-color" content="#0A0F24" media="(prefers-color-scheme: dark)" />
+        {/* Preconnect to Google Fonts and load Newsreader */}
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
-        <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,500;1,8..60,600;1,8..60,700&display=swap" rel="stylesheet" />
+        <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,500;1,6..72,600;1,6..72,700&display=swap" rel="stylesheet" />
         <script
           dangerouslySetInnerHTML={{
             __html: `

@@ -32,7 +32,7 @@ export async function GET(request: Request) {
             <div
               style={{
                 fontSize: 120,
-                color: 'rgb(255, 111, 97)',
+                color: 'rgb(0, 47, 167)',
                 fontWeight: 'bold',
               }}
             >
@@ -42,7 +42,7 @@ export async function GET(request: Request) {
           <div
             style={{
               fontSize: 60,
-              color: '#2E2E2E',
+              color: '#141B34',
               fontWeight: 'bold',
               textAlign: 'center',
               maxWidth: '80%',

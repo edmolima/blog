@@ -26,7 +26,7 @@ export function Navbar() {
           <div className="flex flex-row items-center space-x-0 pr-4 md:pr-10">
             <Link
               href="/"
-              className="flex items-center py-1 px-2 m-1 mr-1 md:mr-2 font-mono text-[rgb(255,111,97)] text-2xl md:text-3xl font-bold hover:opacity-70 transition-opacity"
+              className="flex items-center py-1 px-2 m-1 mr-1 md:mr-2 font-mono text-[#002FA7] text-2xl md:text-3xl font-bold hover:opacity-70 transition-opacity"
               style={{ textDecoration: 'none', backgroundImage: 'none' }}
               aria-label="Home - Looped by Edmo"
             >
