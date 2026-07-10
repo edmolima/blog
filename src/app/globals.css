@@ -77,9 +77,9 @@ html {
   text-decoration: none;
 }
 
-/* Apply Lora as the default font for the whole site */
+/* Apply Source Serif 4 as the default font for the whole site */
 html, body {
-  font-family: 'Lora', 'Palatino Linotype', 'Book Antiqua', 'New York', 'DejaVu serif', Georgia, serif;
+  font-family: 'Source Serif 4', 'Palatino Linotype', 'Book Antiqua', 'New York', 'DejaVu serif', Georgia, serif;
   font-feature-settings: 'kern' 1, 'liga' 1, 'calt' 1;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -476,11 +476,11 @@ html.dark .prose table td {
   }
 }
 
-/* Use Lora for headings */
+/* Use Source Serif 4 for headings */
 h1,
 .prose h1,
 .title {
-  font-family: 'Lora', 'Palatino Linotype', 'Book Antiqua', 'New York', 'DejaVu serif', Georgia, serif;
+  font-family: 'Source Serif 4', 'Palatino Linotype', 'Book Antiqua', 'New York', 'DejaVu serif', Georgia, serif;
   font-feature-settings: 'kern' 1, 'liga' 1;
 }
 
