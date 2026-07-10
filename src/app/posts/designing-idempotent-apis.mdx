@@ -1,0 +1,136 @@
+---
+title: "Designing Idempotent APIs: Safe Retries Without Double Charges"
+publishedAt: '2026-07-10'
+summary: "Networks fail, clients retry, and money moves twice. Idempotency keys turn 'send it again' from a liability into a guarantee. Here is how to design them well."
+tags: [api-design, distributed-systems, reliability]
+slug: 'designing-idempotent-apis'
+---
+
+A client sends a request to charge a card. The server processes it, the customer
+is billed, and then the response is lost on the way back. The client sees a
+timeout, assumes failure, and retries. Now the customer has paid twice.
+
+This is not an edge case. It is the default behavior of any system where the
+network sits between two computers. The question is never *whether* a request
+will be retried, only *what happens when it is*.
+
+## What idempotency actually means
+
+An operation is **idempotent** if running it many times has the same effect as
+running it once. Reading a value is naturally idempotent. Setting a value to
+`42` is idempotent. Incrementing a counter is not, and neither is "charge this
+card" unless you make it so.
+
+The goal is a contract the client can rely on:
+
+> Retry as many times as you like. The first request wins; every retry returns
+> that same result. You will never be charged twice.
+
+## The idempotency key
+
+The mechanism is a client-generated key attached to each logical operation,
+usually as a header:
+
+```http
+POST /v1/charges HTTP/1.1
+Idempotency-Key: 8f14e45f-ceea-467d-9d1a-1b0a5c2e9f00
+Content-Type: application/json
+
+{ "amount": 4999, "currency": "usd", "source": "tok_visa" }
+```
+
+The key identifies *intent*, not a request. If the same intent arrives twice,
+the server recognizes the key and short-circuits to the stored result instead
+of doing the work again.
+
+Here is the core of a server-side implementation:
+
+```ts
+async function handleCharge(key: string, body: ChargeInput): Promise<Charge> {
+  // 1. Claim the key atomically. INSERT fails if it already exists.
+  const claimed = await db.insertIfAbsent('idempotency_keys', {
+    key,
+    status: 'processing',
+    requestHash: hash(body),
+  })
+
+  if (!claimed) {
+    // 2. Someone already used this key. Return their result, not a new charge.
+    const existing = await db.get('idempotency_keys', key)
+    if (existing.requestHash !== hash(body)) {
+      throw new ConflictError('Idempotency-Key reused with a different body')
+    }
+    if (existing.status === 'processing') {
+      throw new ConflictError('A request with this key is still in flight')
+    }
+    return existing.result
+  }
+
+  // 3. First time: do the real work, then persist the outcome under the key.
+  const charge = await paymentGateway.charge(body)
+  await db.update('idempotency_keys', key, { status: 'done', result: charge })
+  return charge
+}
+```
+
+Three decisions in that code carry the whole design:
+
+1. **Claim atomically.** The `insertIfAbsent` (a unique-constraint `INSERT`)
+   is the concurrency guard. Two simultaneous retries race for the same row,
+   and exactly one wins.
+2. **Bind the key to the request body.** A key reused with a *different*
+   payload is a client bug, not a retry. Reject it loudly with a `409` rather
+   than silently returning the wrong result.
+3. **Record the in-flight state.** A retry that lands while the original is
+   still processing should not kick off a second charge.
+
+## Choosing the response for each case
+
+The status code you return tells the client how to react. Get this table wrong
+and well-behaved clients start hammering you.
+
+<table>
+  <thead>
+    <tr><th>Situation</th><th>Status</th><th>Client should</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>First request succeeds</td><td>200 / 201</td><td>Store the result, stop</td></tr>
+    <tr><td>Retry, original done</td><td>200 (replayed)</td><td>Treat as success</td></tr>
+    <tr><td>Retry, original in flight</td><td>409 Conflict</td><td>Back off, retry later</td></tr>
+    <tr><td>Same key, different body</td><td>422 Unprocessable</td><td>Fix the bug, do not retry</td></tr>
+    <tr><td>Key never seen, server down</td><td>503</td><td>Retry with backoff</td></tr>
+  </tbody>
+</table>
+
+## Where teams get it wrong
+
+Most idempotency bugs are not in the happy path. They hide in the boundaries.
+
+- **Keys that expire too soon.** If you evict keys after an hour but a client
+  retries a failed batch the next morning, the guarantee is gone. Keep keys at
+  least as long as your longest realistic retry window, often 24 hours or more.
+- **Non-atomic claim-then-check.** A `SELECT` followed by an `INSERT` is a race.
+  Under load, two requests both see "no key" and both proceed. The uniqueness
+  must live in the database constraint, not in application logic.
+- **Forgetting the request hash.** Without it, a client that accidentally reuses
+  a key for a new charge gets the *old* charge back and never notices the money
+  did not move.
+
+For the deeper theory here, the classic reference is Pat Helland's
+[Idempotence Is Not a Medical Condition](https://queue.acm.org/detail.cfm?id=2187821),
+and the pattern is worth comparing against how it is described in
+[the Stripe API design notes](https://stripe.com/docs/api/idempotent_requests).
+
+## The payoff
+
+Idempotency is a small amount of infrastructure that changes the posture of the
+entire system. Once retries are safe, timeouts stop being emergencies. Clients
+can retry aggressively, queues can redeliver freely, and a dropped response
+becomes a shrug instead of a support ticket.
+
+You are not preventing failure. Failure is guaranteed. You are making failure
+*boring*, and boring is the highest compliment you can pay a distributed system.
+
+If you want the counterpart to this on the write path, see the note on
+[micro-commits](/posts/fragments-of-progress-embracing-micro-commits-in-software-development)
+for how small, safe steps compound in the same way locally.
