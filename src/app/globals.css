@@ -755,6 +755,14 @@ input[type='email'] {
   user-select: none;
 }
 
+/* Consent banner: a soft lift off the content (the only shadow on the site) */
+.consent-card {
+  box-shadow: 0 6px 28px rgba(20, 27, 52, 0.12);
+}
+html.dark .consent-card {
+  box-shadow: 0 6px 28px rgba(0, 0, 0, 0.4);
+}
+
 /* ————— Print: an essay should print like a page, not a screenshot ————— */
 @media print {
   html,

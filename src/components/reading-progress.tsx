@@ -21,6 +21,8 @@ export function ReadingProgress() {
     if (!fill) return
 
     let ticking = false
+    let readComplete = false
+    const start = performance.now()
     const fired = firedRef.current
 
     const update = () => {
@@ -36,6 +38,13 @@ export function ReadingProgress() {
           fired.add(m)
           sendGAEvent('event', 'scroll_depth', { percent: m })
         }
+      }
+
+      // Read complete: reached the end AND spent at least 15s (filters skimmers)
+      const seconds = (performance.now() - start) / 1000
+      if (!readComplete && pct >= 90 && seconds >= 15) {
+        readComplete = true
+        sendGAEvent('event', 'read_complete', { seconds: Math.round(seconds) })
       }
     }
 

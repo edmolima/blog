@@ -2,7 +2,7 @@ import Footer from '@/components/footer'
 import { Navbar } from '@/components/nav'
 import { Analytics } from '@vercel/analytics/react'
 import { SpeedInsights } from '@vercel/speed-insights/next'
-import { GoogleAnalytics } from '@next/third-parties/google'
+import { CookieConsent } from '@/components/cookie-consent'
 import { GeistMono } from 'geist/font/mono'
 import { GeistSans } from 'geist/font/sans'
 import type { Metadata } from 'next'
@@ -134,7 +134,7 @@ export default function RootLayout({
           <Analytics />
           <SpeedInsights />
         </main>
-        {gaId ? <GoogleAnalytics gaId={gaId} /> : null}
+        {gaId ? <CookieConsent gaId={gaId} /> : null}
       </body>
     </html>
   )
