@@ -26,6 +26,9 @@ already renders `content/*.mdx` unchanged; the script only produces those files.
   if the file is absent. It never fails on a missing image.
 - **The blog's runtime parser is not changed.** Only new tooling + `package.json`
   scripts are added.
+- **The script lives in `scripts/`** (`scripts/sync.mjs`).
+- **The vault path is an environment variable** (`VAULT_DIR`), never hardcoded in
+  the repo. Documented in `.env.example`; the script errors clearly if it is unset.
 
 ---
 
@@ -112,16 +115,19 @@ Automatic copying from the vault is a non-goal (the vault stores no image files)
 - `pnpm sync --dry` → prints what would be written (paths + frontmatter) without
   touching disk. For safe first runs.
 
-`VAULT_DIR` is read from the environment, defaulting to
-`/Users/edmolima/Documents/Dataqore/afpar/Projetos/edmolima.com/Inference`.
-Documented in `.env.example`.
+`VAULT_DIR` is a **required environment variable** (no hardcoded default in the
+repo). It is loaded from `.env.local` (documented in `.env.example` with the
+example value `/Users/edmolima/Documents/Dataqore/afpar/Projetos/edmolima.com/Inference`).
+If it is unset or the directory does not exist, the script exits non-zero with a
+clear message telling the user to set `VAULT_DIR`.
 
 ## Error handling
 
 - No `publish: true` notes → print "nothing to publish" and exit 0.
 - Missing required field / unknown `type` → skip that note, warn, continue.
 - Missing hero image in `public/` → warn, still write (blog degrades gracefully).
-- `VAULT_DIR` not found → exit non-zero with a clear message and the expected path.
+- `VAULT_DIR` unset or the directory does not exist → exit non-zero with a clear
+  message telling the user to set `VAULT_DIR` in `.env.local`.
 - `--push` with no changes → skip the commit, say so.
 
 ## Testing
