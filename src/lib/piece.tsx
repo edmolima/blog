@@ -29,11 +29,17 @@ export async function pieceMetadata(
   const piece = getPiecesByType(type).find((p) => p.slug === slug)
   if (!piece) return
 
-  const { title, publishedAt, summary, image } = piece.metadata
+  const { title, publishedAt, summary, image, imageWidth, imageHeight, imageAlt } =
+    piece.metadata
   const url = `${baseUrl}${pieceUrl(piece)}`
+  // Sharing an article uses the article's own image (at its real dimensions);
+  // pieces without one fall back to the branded OG card.
   const ogImage = image
-    ? image
+    ? `${baseUrl}${image}`
     : `${baseUrl}/og?title=${encodeURIComponent(title)}&kind=${type}`
+  const ogWidth = image ? Number(imageWidth ?? 1200) : 1200
+  const ogHeight = image ? Number(imageHeight ?? 630) : 630
+  const ogAlt = imageAlt ?? title
 
   return {
     title,
@@ -51,7 +57,7 @@ export async function pieceMetadata(
       locale: 'en_US',
       authors: ['https://www.edmolima.com'],
       tags: piece.metadata.tags,
-      images: [{ url: ogImage, width: 1200, height: 630, alt: title }],
+      images: [{ url: ogImage, width: ogWidth, height: ogHeight, alt: ogAlt }],
     },
     twitter: {
       card: 'summary_large_image',
