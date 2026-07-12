@@ -39,6 +39,9 @@ export function transformBody(markdown) {
   return { body: body.trim(), hero, inlineImages }
 }
 
+// Note: values are not escaped; this relies on the blog parser's greedy
+// outer-quote strip (src/components/utils.tsx) so embedded quotes round-trip,
+// but values must stay single-line.
 const dq = (s) => `"${String(s).replace(/\s+/g, ' ').trim()}"`
 const sq = (s) => `'${String(s)}'`
 

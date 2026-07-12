@@ -45,11 +45,14 @@ function main() {
     process.exit(1)
   }
 
+  fs.mkdirSync(CONTENT_DIR, { recursive: true })
+
   const today = new Date().toISOString().slice(0, 10)
   const created = []
   const updated = []
   const skipped = []
   const warnings = []
+  const seenSlugs = new Set()
 
   for (const file of walk(VAULT)) {
     let parsed
@@ -90,6 +93,12 @@ function main() {
       }
     }
 
+    if (seenSlugs.has(meta.slug)) {
+      warnings.push(`${fileName}: slug "${meta.slug}" already used this run; skipped to avoid overwrite`)
+      continue
+    }
+    seenSlugs.add(meta.slug)
+
     const outPath = path.join(CONTENT_DIR, `${meta.slug}.mdx`)
     const existed = fs.existsSync(outPath)
     const mdx = `${emitFrontmatter(meta)}\n\n${body}\n`
@@ -109,11 +118,19 @@ function main() {
   if (PUSH && !DRY && (created.length || updated.length)) {
     const titles = [...created, ...updated].map((s) => s.split('.mdx')[0]).join(', ')
     execSync('git add content/', { cwd: ROOT, stdio: 'inherit' })
+    let committed = true
     try {
       execSync(`git commit -m "content: publish/update ${titles}"`, { cwd: ROOT, stdio: 'inherit' })
-      execSync('git push', { cwd: ROOT, stdio: 'inherit' })
     } catch {
+      committed = false
       console.log('nothing to commit (content already up to date)')
+    }
+    if (committed) {
+      try {
+        execSync('git push', { cwd: ROOT, stdio: 'inherit' })
+      } catch (e) {
+        console.log(`git push failed: ${e.message}`)
+      }
     }
   }
 }
