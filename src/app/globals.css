@@ -682,8 +682,6 @@ input[type='email'] {
   line-height: 1.45;
   letter-spacing: -0.003em;
   color: color-mix(in srgb, var(--fg) 70%, var(--bg));
-  /* Match the reading column (title, image, and body) so widths are uniform */
-  max-width: none;
   text-wrap: pretty;
 }
 
