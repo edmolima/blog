@@ -87,7 +87,7 @@ export default function RootLayout({
 }: {
   children: React.ReactNode
 }) {
-  const gaId = process.env.NEXT_PUBLIC_GA_ID
+  const gaId = process.env.NEXT_PUBLIC_GA_ID ?? 'G-EZFTG3CLB0'
   return (
     <html
       lang="en"
