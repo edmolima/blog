@@ -59,3 +59,40 @@ export function emitFrontmatter(meta) {
   lines.push('---')
   return lines.join('\n')
 }
+
+export const VALID_TYPES = ['essay', 'note', 'fragment', 'definition']
+
+function toISODate(d) {
+  if (d instanceof Date) return d.toISOString().slice(0, 10)
+  return String(d).slice(0, 10)
+}
+
+export function deriveMeta(data, fileName, { today, hero }) {
+  const errors = []
+  const type = String(data.type ?? '').trim()
+  if (!VALID_TYPES.includes(type)) errors.push(`invalid or missing type: "${type}"`)
+
+  if (!data.summary || !String(data.summary).trim()) errors.push('missing summary')
+
+  const tags = Array.isArray(data.tags)
+    ? data.tags.map((t) => String(t).trim()).filter(Boolean)
+    : []
+  if (tags.length === 0) errors.push('missing tags')
+
+  if (errors.length) return { ok: false, meta: null, errors }
+
+  const title = (data.title ? String(data.title) : fileName.replace(/\.md$/i, '')).trim()
+  const slug = slugify(data.slug ? String(data.slug) : title)
+  const publishedAt = data.date ? toISODate(data.date) : today
+  const summary = String(data.summary).replace(/\s+/g, ' ').trim()
+  const imageName = data.image ? String(data.image).replace(/^\//, '') : hero
+  const image = imageName ? `/${imageName}` : undefined
+
+  const meta = { title, slug, publishedAt, summary, tags, type, image }
+  if (data.imageAlt) meta.imageAlt = String(data.imageAlt)
+  if (data.imageCaption) meta.imageCaption = String(data.imageCaption)
+  if (data.imageWidth) meta.imageWidth = String(data.imageWidth)
+  if (data.imageHeight) meta.imageHeight = String(data.imageHeight)
+  if (data.pos) meta.pos = String(data.pos)
+  return { ok: true, meta, errors: [] }
+}
