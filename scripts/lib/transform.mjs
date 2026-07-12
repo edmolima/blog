@@ -38,3 +38,24 @@ export function transformBody(markdown) {
 
   return { body: body.trim(), hero, inlineImages }
 }
+
+const dq = (s) => `"${String(s).replace(/\s+/g, ' ').trim()}"`
+const sq = (s) => `'${String(s)}'`
+
+export function emitFrontmatter(meta) {
+  const lines = ['---']
+  lines.push(`title: ${dq(meta.title)}`)
+  lines.push(`publishedAt: ${sq(meta.publishedAt)}`)
+  lines.push(`summary: ${dq(meta.summary)}`)
+  lines.push(`tags: [${meta.tags.join(', ')}]`)
+  lines.push(`slug: ${sq(meta.slug)}`)
+  lines.push(`type: ${meta.type}`)
+  if (meta.image) lines.push(`image: ${sq(meta.image)}`)
+  if (meta.imageAlt) lines.push(`imageAlt: ${dq(meta.imageAlt)}`)
+  if (meta.imageCaption) lines.push(`imageCaption: ${dq(meta.imageCaption)}`)
+  if (meta.imageWidth) lines.push(`imageWidth: ${sq(String(meta.imageWidth))}`)
+  if (meta.imageHeight) lines.push(`imageHeight: ${sq(String(meta.imageHeight))}`)
+  if (meta.pos) lines.push(`pos: ${sq(meta.pos)}`)
+  lines.push('---')
+  return lines.join('\n')
+}

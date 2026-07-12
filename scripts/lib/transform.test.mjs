@@ -40,3 +40,38 @@ test('transformBody: wikilinks become plain text', () => {
 test('transformBody: removes obsidian comments', () => {
   assert.equal(transformBody('Keep %%drop this%% going.').body, 'Keep  going.')
 })
+
+import { emitFrontmatter } from './transform.mjs'
+
+test('emitFrontmatter: required fields in blog format', () => {
+  const fm = emitFrontmatter({
+    title: 'The Age of Trust',
+    publishedAt: '2026-07-10',
+    summary: 'Capable and reliable are not the same thing.',
+    tags: ['ai', 'trust', 'reliability'],
+    slug: 'the-age-of-trust',
+    type: 'essay',
+  })
+  assert.match(fm, /^---\n/)
+  assert.match(fm, /\n---$/)
+  assert.match(fm, /title: "The Age of Trust"/)
+  assert.match(fm, /publishedAt: '2026-07-10'/)
+  assert.match(fm, /tags: \[ai, trust, reliability\]/)
+  assert.match(fm, /slug: 'the-age-of-trust'/)
+  assert.match(fm, /type: essay/)
+})
+
+test('emitFrontmatter: optional image fields only when present', () => {
+  const withImg = emitFrontmatter({
+    title: 'X', publishedAt: '2026-01-01', summary: 'S',
+    tags: ['a'], slug: 'x', type: 'essay',
+    image: '/hero.jpg', imageWidth: '1122', imageHeight: '1402',
+  })
+  assert.match(withImg, /image: '\/hero.jpg'/)
+  assert.match(withImg, /imageWidth: '1122'/)
+  const noImg = emitFrontmatter({
+    title: 'X', publishedAt: '2026-01-01', summary: 'S',
+    tags: ['a'], slug: 'x', type: 'note',
+  })
+  assert.doesNotMatch(noImg, /image:/)
+})
