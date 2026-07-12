@@ -1,22 +1,27 @@
 'use client'
 
+import { sendGAEvent } from '@next/third-parties/google'
 import { useEffect, useRef } from 'react'
 
 /**
- * A hairline rail at the top of the viewport that fills as you read.
- * The one moment of motion on the essay page. Driven by rAF so the scroll
- * handler never does layout work on the main thread; width is a transform so
- * it stays off the paint path. Honors prefers-reduced-motion by dropping the
- * easing transition (the bar still tracks position, it just does not glide).
+ * A hairline rail at the top of the viewport that fills as you read, and the
+ * source of reading-depth analytics: it fires a GA `scroll_depth` event as the
+ * reader crosses 25/50/75/100% of the page (each once). Driven by one rAF loop
+ * so there is no extra scroll listener. Honors prefers-reduced-motion for the
+ * bar's easing (the analytics fire regardless).
  */
+const MILESTONES = [25, 50, 75, 100]
+
 export function ReadingProgress() {
   const fillRef = useRef<HTMLDivElement>(null)
+  const firedRef = useRef<Set<number>>(new Set())
 
   useEffect(() => {
     const fill = fillRef.current
     if (!fill) return
 
     let ticking = false
+    const fired = firedRef.current
 
     const update = () => {
       ticking = false
@@ -24,6 +29,14 @@ export function ReadingProgress() {
       const max = doc.scrollHeight - doc.clientHeight
       const p = max > 0 ? Math.min(1, Math.max(0, doc.scrollTop / max)) : 0
       fill.style.transform = `scaleX(${p})`
+
+      const pct = p * 100
+      for (const m of MILESTONES) {
+        if (pct >= m && !fired.has(m)) {
+          fired.add(m)
+          sendGAEvent('event', 'scroll_depth', { percent: m })
+        }
+      }
     }
 
     const onScroll = () => {
