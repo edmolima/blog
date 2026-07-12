@@ -322,7 +322,7 @@ function EssayLayout({ piece }: { piece: Piece }) {
             height={heroH}
             alt={m.imageAlt ?? m.title}
             priority
-            sizes="(max-width: 672px) 100vw, 448px"
+            sizes="(max-width: 672px) 100vw, 672px"
             className="w-full h-auto"
           />
           {m.imageCaption && <figcaption className="hero-caption">{m.imageCaption}</figcaption>}
