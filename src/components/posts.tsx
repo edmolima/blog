@@ -23,29 +23,46 @@ export function BlogPosts() {
           }
           return 1
         })
-        .map((post) => (
-          <Link
-            key={post.slug}
-            className="flex flex-col space-y-1 mb-3 md:mb-4 no-underline group"
-            href={pieceUrl(post)}
-            role="listitem"
-          >
-            <div className="w-full flex flex-col md:flex-row md:items-baseline space-x-0 md:space-x-2">
-              <time
-                className="text-[#4C5470] dark:text-[#A4AAC2] md:w-[120px] tabular-nums text-xs md:text-sm mb-0.5 md:mb-0 md:flex-shrink-0"
-                dateTime={post.metadata.publishedAt}
-              >
-                {formatDate(post.metadata.publishedAt, false)}
-              </time>
-              <span className="text-[#141B34] dark:text-[#E8EAF3] tracking-tight text-base md:text-lg group-hover:text-[var(--accent)] transition-colors">
-                {post.metadata.title}
+        .map((post) => {
+          const thumb =
+            post.metadata.image ??
+            `/og?title=${encodeURIComponent(post.metadata.title)}`
+          return (
+            <Link
+              key={post.slug}
+              href={pieceUrl(post)}
+              role="listitem"
+              className="group flex items-center gap-4 py-3 border-b border-[var(--border-soft)] no-underline"
+            >
+              <span className="block w-24 h-16 flex-shrink-0 overflow-hidden rounded-md border border-[var(--border)] bg-[var(--bg)]">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={thumb}
+                  alt=""
+                  loading="lazy"
+                  decoding="async"
+                  className="w-full h-full object-cover"
+                />
               </span>
-              <span className="eyebrow text-[#4C5470] dark:text-[#A4AAC2] md:ml-auto md:flex-shrink-0 text-[0.65rem]">
-                {TYPE_LABEL[pieceType(post)]}
+              <span className="flex flex-col min-w-0 flex-1">
+                <span className="flex items-center gap-2">
+                  <span className="eyebrow text-[var(--muted)] text-[0.65rem]">
+                    {TYPE_LABEL[pieceType(post)]}
+                  </span>
+                  <time
+                    className="text-xs text-[var(--muted)] tabular-nums"
+                    dateTime={post.metadata.publishedAt}
+                  >
+                    {formatDate(post.metadata.publishedAt, false)}
+                  </time>
+                </span>
+                <span className="mt-0.5 text-base md:text-lg leading-snug tracking-tight text-[var(--fg)] group-hover:text-[var(--accent)] transition-colors">
+                  {post.metadata.title}
+                </span>
               </span>
-            </div>
-          </Link>
-        ))}
+            </Link>
+          )
+        })}
     </div>
   )
 }

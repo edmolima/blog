@@ -17,21 +17,32 @@ export function ThemeToggle() {
 
   const toggleTheme = () => {
     const newTheme = theme === 'dark' ? 'light' : 'dark'
+    const root = document.documentElement
+
+    // Crossfade the colors, unless the user prefers reduced motion.
+    const animate = window.matchMedia('(prefers-reduced-motion: no-preference)').matches
+    if (animate) {
+      root.classList.add('theme-transition')
+      window.setTimeout(() => root.classList.remove('theme-transition'), 500)
+    }
+
     setTheme(newTheme)
     localStorage.setItem('theme', newTheme)
-    document.documentElement.classList.toggle('dark', newTheme === 'dark')
+    root.classList.toggle('dark', newTheme === 'dark')
   }
 
   return (
     <button
       onClick={toggleTheme}
-      className="transition-all hover:text-neutral-800 dark:hover:text-neutral-200 flex align-middle relative py-1 px-2 m-1"
+      className="flex items-center relative py-1 px-2 shrink-0 hover:text-[var(--fg)] transition-colors"
       aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
       aria-live="polite"
     >
       {theme === 'dark' ? (
         // Sun icon for light mode
         <svg
+          key="sun"
+          className="theme-icon"
           xmlns="http://www.w3.org/2000/svg"
           width="20"
           height="20"
@@ -56,6 +67,8 @@ export function ThemeToggle() {
       ) : (
         // Moon icon for dark mode
         <svg
+          key="moon"
+          className="theme-icon"
           xmlns="http://www.w3.org/2000/svg"
           width="20"
           height="20"

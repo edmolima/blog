@@ -11,35 +11,54 @@ import { baseUrl } from './sitemap'
 export const metadata: Metadata = {
   metadataBase: new URL(baseUrl),
   title: {
-    default: 'Looped by Edmo Lima - Software Engineering Blog',
+    default: 'Inference by Edmo Lima',
     template: '%s | Edmo Lima',
   },
-  description: 'Software engineering insights on architecture, development practices, and building better systems.',
-  keywords: ['software engineering', 'architecture', 'system design', 'development', 'programming', 'algorithms', 'backend', 'frontend'],
+  description:
+    "Edmo Lima builds software for the age of AI. Notes on making intelligent systems reliable and deterministic, and on AI itself from a working engineer's view: realistic, mature, and outside the hype.",
+  keywords: [
+    'software engineering',
+    'age of AI',
+    'AI engineering',
+    'reliable AI systems',
+    'deterministic systems',
+    'AI agents',
+    'distributed systems',
+    'idempotency',
+    'Edmo Lima',
+    'Dataqore',
+  ],
+  applicationName: 'Inference',
+  category: 'technology',
   authors: [{ name: 'Edmo Lima', url: 'https://www.edmolima.com' }],
   creator: 'Edmo Lima',
+  publisher: 'Edmo Lima',
+  appleWebApp: { capable: true, title: 'Inference', statusBarStyle: 'default' },
+  formatDetection: { telephone: false, email: false, address: false },
   openGraph: {
-    title: 'Looped by Edmo Lima',
-    description: 'Software engineering insights on architecture, development practices, and building better systems.',
+    title: 'Inference by Edmo Lima',
+    description:
+      "Edmo Lima builds software for the age of AI. Notes on making intelligent systems reliable and deterministic, and on AI itself from a working engineer's view: realistic, mature, and outside the hype.",
     url: baseUrl,
-    siteName: 'Looped by Edmo Lima',
+    siteName: 'Inference by Edmo Lima',
     locale: 'en_US',
     type: 'website',
     images: [
       {
-        url: `${baseUrl}/og?title=${encodeURIComponent('Looped by Edmo Lima')}`,
+        url: `${baseUrl}/og?title=${encodeURIComponent('Inference by Edmo Lima')}`,
         width: 1200,
         height: 630,
-        alt: 'Looped by Edmo Lima - Software Engineering Blog',
+        alt: 'Inference by Edmo Lima',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Looped by Edmo Lima',
-    description: 'Software engineering insights on architecture, development practices, and building better systems.',
-    creator: '@edmolima',
-    images: [`${baseUrl}/og?title=${encodeURIComponent('Looped by Edmo Lima')}`],
+    title: 'Inference by Edmo Lima',
+    description: "Building software for the age of AI. Notes on AI from a working engineer's view: realistic, mature, outside the hype.",
+    site: '@soedmo',
+    creator: '@soedmo',
+    images: [`${baseUrl}/og?title=${encodeURIComponent('Inference by Edmo Lima')}`],
   },
   robots: {
     index: true,
@@ -71,7 +90,7 @@ export default function RootLayout({
     <html
       lang="en"
       className={cx(
-        'text-[#141B34] bg-[#F5F2E9] dark:text-[#E8EAF3] dark:bg-[#0A0F24]',
+        'text-[var(--fg)] bg-[var(--bg)]',
         GeistSans.variable,
         GeistMono.variable
       )}
@@ -82,10 +101,10 @@ export default function RootLayout({
         <link rel="apple-touch-icon" href="/favicon.svg" />
         <meta name="theme-color" content="#F5F2E9" media="(prefers-color-scheme: light)" />
         <meta name="theme-color" content="#0A0F24" media="(prefers-color-scheme: dark)" />
-        {/* Preconnect to Google Fonts and load Newsreader */}
+        {/* Preconnect to Google Fonts. Fraunces = display (Anthropic/Copernicus feel), Newsreader = reading. */}
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
-        <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,500;1,6..72,600;1,6..72,700&display=swap" rel="stylesheet" />
+        <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500;1,9..144,600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,500;1,6..72,600;1,6..72,700&display=swap" rel="stylesheet" />
         <script
           dangerouslySetInnerHTML={{
             __html: `

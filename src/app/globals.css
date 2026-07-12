@@ -7,8 +7,24 @@
 }
 
 :root {
-  /* Klein Blue accent; lifts to a brighter Klein in dark mode for contrast on navy */
-  --accent: #002FA7;
+  /* Design tokens — single source of truth. Dark values overridden in html.dark. */
+  --bg: #F5F2E9;          /* page background (warm cream) */
+  --fg: #141B34;          /* primary text (deep indigo ink) */
+  --muted: #4C5470;       /* secondary text (blue-gray) */
+  --accent: #002FA7;      /* Klein Blue; lifts on dark for contrast on navy */
+  --border: rgba(20, 27, 52, 0.10);
+  --border-soft: rgba(20, 27, 52, 0.08);
+
+  /* Typefaces (theme-independent). Display serif for headings (Anthropic/Copernicus feel),
+     reading serif for body, mono for code. */
+  --display: 'Fraunces', 'Newsreader', 'Palatino Linotype', 'Book Antiqua', Georgia, serif;
+  --serif: 'Newsreader', 'Palatino Linotype', 'Book Antiqua', 'New York', 'DejaVu serif', Georgia, serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, 'Roboto Mono', 'Segoe UI Mono', monospace;
+
+  /* Code surface — dark in both themes (syntax colours are light-on-dark) */
+  --code-bg: #12172E;
+  --code-border: rgba(255, 255, 255, 0.08);
+  --code-fg: #E8EAF3;
 
   --sh-class: #60a5fa;
   --sh-identifier: #e2e8f0;
@@ -22,7 +38,12 @@
 }
 
 html.dark {
+  --bg: #0A0F24;
+  --fg: #E8EAF3;
+  --muted: #A4AAC2;
   --accent: #6C8CFF;
+  --border: rgba(255, 255, 255, 0.10);
+  --border-soft: rgba(255, 255, 255, 0.08);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -39,6 +60,39 @@ html.dark {
 
 html.dark {
   color-scheme: dark;
+}
+
+/* Theme switch: crossfade every token-driven color, but only while toggling.
+   The class is added just before the `dark` class flips and removed ~450ms
+   later, so this never slows hover states or fires on first paint. */
+@media (prefers-reduced-motion: no-preference) {
+  html.theme-transition,
+  html.theme-transition *,
+  html.theme-transition *::before,
+  html.theme-transition *::after {
+    transition:
+      background-color 0.45s ease,
+      color 0.45s ease,
+      border-color 0.45s ease,
+      fill 0.45s ease,
+      stroke 0.45s ease !important;
+    transition-delay: 0s !important;
+  }
+
+  /* The sun/moon icon eases in on each switch */
+  .theme-icon {
+    animation: themeIconIn 0.4s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+  @keyframes themeIconIn {
+    from {
+      opacity: 0;
+      transform: rotate(-35deg) scale(0.7);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
 }
 
 html.dark :root {
@@ -86,7 +140,7 @@ html {
 
 /* Apply Newsreader as the default font for the whole site */
 html, body {
-  font-family: 'Newsreader', 'Palatino Linotype', 'Book Antiqua', 'New York', 'DejaVu serif', Georgia, serif;
+  font-family: var(--serif);
   font-feature-settings: 'kern' 1, 'liga' 1, 'calt' 1;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -176,15 +230,13 @@ nav a:hover {
 
 .prose pre {
   @apply rounded-lg md:rounded-xl overflow-x-auto;
-  background: #1a1d23;
-  border: 1px solid #2d3139;
+  background: var(--code-bg);
+  border: 1px solid var(--code-border);
   padding: 1rem;
   line-height: 1.7;
-  box-shadow:
-    0 2px 4px rgba(0, 0, 0, 0.2),
-    0 1px 2px rgba(0, 0, 0, 0.1);
+  font-family: var(--mono);
   font-size: 0.813rem;
-  color: #e2e8f0;
+  color: var(--code-fg);
   margin-left: -1rem;
   margin-right: -1rem;
   border-radius: 0;
@@ -199,49 +251,19 @@ nav a:hover {
     padding: 1.5rem;
     font-size: 0.875rem;
     border-radius: 0.75rem;
-    border-left: 1px solid #2d3139;
-    border-right: 1px solid #2d3139;
+    border-left: 1px solid var(--code-border);
+    border-right: 1px solid var(--code-border);
   }
 }
 
-html.dark .prose pre {
-  background: linear-gradient(to bottom, #1e1e1e 0%, #161616 100%);
-  border: 1px solid #3f3f46;
-  box-shadow:
-    0 2px 4px rgba(0, 0, 0, 0.5),
-    0 1px 2px rgba(0, 0, 0, 0.4),
-    inset 0 1px 0 rgba(255, 255, 255, 0.05);
-  color: #e2e8f0;
-  margin-left: -1rem;
-  margin-right: -1rem;
-  border-radius: 0;
-  border-left: none;
-  border-right: none;
-}
-
-@media (min-width: 640px) {
-  html.dark .prose pre {
-    margin-left: 0;
-    margin-right: 0;
-    border-radius: 0.75rem;
-    border-left: 1px solid #3f3f46;
-    border-right: 1px solid #3f3f46;
-  }
-}
-
+/* Inline code — a quiet ink tint on the page, not an off-palette badge */
 .prose code {
-  @apply px-2 py-1 rounded-md;
-  background-color: #fef3c7;
-  color: #92400e;
-  font-size: 0.875em;
-  font-weight: 600;
-  border: 1px solid #fcd34d;
-}
-
-html.dark .prose code {
-  background-color: #422006;
-  color: #fbbf24;
-  border: 1px solid #78350f;
+  @apply px-1.5 py-0.5 rounded;
+  font-family: var(--mono);
+  font-size: 0.85em;
+  background: color-mix(in srgb, var(--fg) 7%, transparent);
+  color: var(--fg);
+  border: 1px solid var(--border);
 }
 
 .prose pre code {
@@ -274,7 +296,7 @@ html.dark .prose code {
 
 .prose p {
   margin: 0 0 1.4rem;
-  color: #141B34;
+  color: var(--fg);
   font-size: 1.25rem; /* 20px at 16px root */
   line-height: 1.65;
   text-wrap: pretty;
@@ -286,14 +308,10 @@ html.dark .prose code {
   }
 }
 
-html.dark .prose p {
-  color: #E8EAF3;
-}
-
 /* Editorial drop cap on the opening paragraph — essays only */
 .prose-essay > p:first-of-type::first-letter {
   float: left;
-  font-family: 'Newsreader', Georgia, serif;
+  font-family: var(--display);
   font-weight: 500;
   font-size: 3.5em;
   line-height: 0.78;
@@ -314,6 +332,7 @@ html.dark .prose p {
 
 .prose h2 {
   @apply text-2xl font-semibold tracking-tight;
+  font-family: var(--display);
   margin-top: 3rem;
   margin-bottom: 0.75rem;
   line-height: 1.2;
@@ -328,6 +347,7 @@ html.dark .prose p {
 
 .prose h3 {
   @apply text-lg font-semibold tracking-tight;
+  font-family: var(--display);
   margin-top: 2rem;
   margin-bottom: 0.5rem;
   line-height: 1.25;
@@ -348,6 +368,11 @@ html.dark .prose p {
   .prose h4 {
     @apply text-lg mt-6;
   }
+}
+
+/* Anchored headings land with breathing room, not jammed at the viewport top */
+.prose :is(h1, h2, h3, h4) {
+  scroll-margin-top: 2rem;
 }
 
 .prose strong {
@@ -407,7 +432,7 @@ html.dark .prose p {
   font-style: italic;
   font-size: 1.375rem;
   line-height: 1.5;
-  color: #141B34;
+  color: var(--fg);
   text-wrap: pretty;
 }
 
@@ -422,10 +447,6 @@ html.dark .prose p {
     padding-left: 1.5rem;
     margin: 2.5rem 0;
   }
-}
-
-html.dark .prose blockquote {
-  color: #E8EAF3;
 }
 
 .prose > :first-child {
@@ -467,18 +488,19 @@ input[type='email'] {
 }
 
 .prose table thead {
-  background-color: #f8f9fa;
+  background-color: color-mix(in srgb, var(--fg) 5%, transparent);
 }
 
-html.dark .prose table thead {
-  background-color: #1e1e1e;
+.prose table thead th {
+  font-weight: 600;
+  color: var(--fg);
 }
 
 .prose table th,
 .prose table td {
   padding: 0.5rem 0.75rem;
   text-align: left;
-  border-bottom: 1px solid #e5e7eb;
+  border-bottom: 1px solid var(--border);
 }
 
 @media (min-width: 640px) {
@@ -486,11 +508,6 @@ html.dark .prose table thead {
   .prose table td {
     padding: 0.75rem 1rem;
   }
-}
-
-html.dark .prose table th,
-html.dark .prose table td {
-  border-bottom-color: #374151;
 }
 
 .title {
@@ -506,15 +523,48 @@ html.dark .prose table td {
 }
 
 .post-title {
+  font-family: var(--display);
   font-size: clamp(2.5rem, 6vw, 3.75rem);
   line-height: 1.06;
   letter-spacing: -0.02em;
   text-wrap: balance;
 }
 
+/* Home hero statement — the thesis, set large with an italic Klein emphasis */
+.hero-statement {
+  font-family: var(--display);
+  font-size: clamp(2.5rem, 7vw, 4.25rem);
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+  font-weight: 500;
+  text-wrap: balance;
+  color: var(--fg);
+}
+
+.hero-statement em {
+  font-style: italic;
+  color: var(--accent);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .rise {
+    animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
+
 /* Note: smaller, utilitarian title */
 .note-title {
-  font-family: 'Newsreader', 'Palatino Linotype', 'Book Antiqua', Georgia, serif;
+  font-family: var(--display);
   font-size: clamp(1.875rem, 4vw, 2.5rem);
   line-height: 1.12;
   letter-spacing: -0.01em;
@@ -523,7 +573,7 @@ html.dark .prose table td {
 
 /* Definition: term set as a large display word */
 .definition-term {
-  font-family: 'Newsreader', 'Palatino Linotype', 'Book Antiqua', Georgia, serif;
+  font-family: var(--display);
   font-size: clamp(2.75rem, 8vw, 4.5rem);
   line-height: 1.02;
   letter-spacing: -0.02em;
@@ -543,16 +593,12 @@ html.dark .prose table td {
 
 /* Fragment: the text is the display; no chrome */
 .prose-fragment {
-  font-family: 'Newsreader', 'Palatino Linotype', 'Book Antiqua', Georgia, serif;
+  font-family: var(--display);
   font-size: clamp(1.6rem, 3.5vw, 2.125rem);
   line-height: 1.35;
-  color: #141B34;
+  color: var(--fg);
   text-wrap: pretty;
   margin-top: 2rem;
-}
-
-html.dark .prose-fragment {
-  color: #E8EAF3;
 }
 
 .prose-fragment p {
@@ -583,19 +629,416 @@ html.dark .prose-fragment {
   margin-top: 0.75rem;
   font-size: 0.875rem;
   line-height: 1.5;
-  color: #4C5470;
+  color: var(--muted);
 }
 
-html.dark .hero-caption {
-  color: #A4AAC2;
+/* ————— The essay: the reading page ————— */
+
+/* Reading rail: a hairline that fills as you read. The one moment of motion. */
+.reading-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  z-index: 100;
+  background: transparent;
+  pointer-events: none;
+}
+
+.reading-progress-fill {
+  height: 100%;
+  width: 100%;
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  background: var(--accent);
+  transition: transform 0.1s linear;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reading-progress-fill {
+    transition: none;
+  }
+}
+
+/* The reading page opens with air, not rules. Category label, headline, deck,
+   and one quiet byline line — the Anthropic-news register. Whitespace divides. */
+.essay-head {
+  padding-top: 0.5rem;
+}
+
+@media (min-width: 768px) {
+  .essay-head {
+    padding-top: 1.5rem;
+  }
+}
+
+/* Deck: the essay's strongest line, set roman and quiet — the premium register,
+   not an italic literary standfirst. */
+.essay-deck {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(1.375rem, 2.7vw, 1.55rem);
+  line-height: 1.45;
+  letter-spacing: -0.003em;
+  color: color-mix(in srgb, var(--fg) 70%, var(--bg));
+  max-width: 34rem;
+  text-wrap: pretty;
+}
+
+/* Byline: author and date, one understated line. No labels, no reading time.
+   inline-flex with an even gap so the separator sits symmetrically between
+   the two, independent of the dot glyph's own side bearings. */
+.essay-byline {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  font-size: 0.9375rem;
+  line-height: 1.4;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.essay-byline-name {
+  color: var(--fg);
+}
+
+.essay-byline-sep {
+  color: color-mix(in srgb, var(--muted) 55%, transparent);
+}
+
+/* Frontispiece: the image as a contained centered plate, not a full-bleed wall.
+   Borderless — the plate is the divider between the deck band and the body. */
+.essay-plate {
+  /* Flush to the text column: the image shares the exact left and right edges
+     as the prose above and below it. One column, one alignment. */
+  max-width: 100%;
+}
+
+.essay-plate img {
+  width: 100%;
+  height: auto;
+  border-radius: 0.5rem;
+}
+
+@media (min-width: 640px) {
+  .essay-plate img {
+    border-radius: 0.75rem;
+  }
+}
+
+.essay-plate .hero-caption {
+  text-align: left;
+  max-width: 34rem;
+}
+
+/* End mark: the essay closes on the therefore mark between two hairlines. */
+.essay-end {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.25rem;
+  margin: 3.5rem 0 0;
+}
+
+.essay-end-rule {
+  height: 1px;
+  width: clamp(3rem, 20%, 6rem);
+  background: var(--border);
+}
+
+.essay-end-mark {
+  font-family: var(--display);
+  font-size: 1.5rem;
+  line-height: 1;
+  color: var(--accent);
+  user-select: none;
+}
+
+/* ————— Print: an essay should print like a page, not a screenshot ————— */
+@media print {
+  html,
+  body {
+    background: #fff !important;
+    color: #000 !important;
+    font-size: 12pt;
+  }
+
+  /* Chrome (nav), footer, the reading rail, share row: none belong on paper */
+  aside,
+  footer,
+  .reading-progress,
+  .no-print {
+    display: none !important;
+  }
+
+  body {
+    margin: 0 !important;
+    max-width: none !important;
+  }
+  main {
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .post-title,
+  .prose h1,
+  .prose h2,
+  .prose h3,
+  .essay-deck,
+  .prose p,
+  .prose li,
+  .essay-byline {
+    color: #000 !important;
+  }
+
+  /* Keep headings with their text, and never split a figure or block quote */
+  h1,
+  h2,
+  h3,
+  .post-title {
+    break-after: avoid-page;
+  }
+  figure,
+  img,
+  blockquote,
+  pre,
+  table {
+    break-inside: avoid;
+  }
+
+  a {
+    color: #000 !important;
+  }
+  .prose a {
+    text-decoration: underline !important;
+  }
+
+  /* The frontispiece prints small so it does not eat the first page */
+  .essay-plate {
+    max-width: 18rem !important;
+  }
+  .essay-plate img {
+    border: 1px solid #ccc !important;
+  }
+
+  .essay-end-mark {
+    color: #000 !important;
+  }
 }
 
 /* Use Newsreader for headings */
 h1,
 .prose h1,
 .title {
-  font-family: 'Newsreader', 'Palatino Linotype', 'Book Antiqua', 'New York', 'DejaVu serif', Georgia, serif;
+  font-family: var(--display);
   font-feature-settings: 'kern' 1, 'liga' 1;
+}
+
+/* ————— The entry: dictionary-style homepage ————— */
+
+/* Visible keyboard focus, token-based, everywhere */
+a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* Headword — the one display moment on the page */
+.entry-headword {
+  font-family: var(--display);
+  font-size: clamp(4rem, 15vw, 7rem);
+  line-height: 0.92;
+  letter-spacing: -0.035em;
+  font-weight: 500;
+  color: var(--fg);
+  text-wrap: balance;
+}
+
+/* Pronunciation and part of speech, set like dictionary apparatus */
+.entry-apparatus {
+  font-size: 1.125rem;
+  line-height: 1.4;
+  color: var(--muted);
+}
+
+.entry-apparatus em {
+  font-style: italic;
+}
+
+/* Numbered senses with a hanging counter, the way senses hang in a dictionary column */
+.entry-senses {
+  list-style: none;
+  counter-reset: sense;
+  margin: 0;
+  padding: 0;
+  max-width: 38rem;
+}
+
+.entry-senses > li {
+  counter-increment: sense;
+  position: relative;
+  padding-left: 2.25rem;
+  font-size: 1.25rem;
+  line-height: 1.6;
+  color: var(--fg);
+  text-wrap: pretty;
+}
+
+.entry-senses > li + li {
+  margin-top: 1.5rem;
+}
+
+.entry-senses > li::before {
+  content: counter(sense);
+  position: absolute;
+  left: 0;
+  top: 0.2em;
+  font-size: 0.8em;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--accent);
+}
+
+/* The italic domain label that opens each sense: “of a system,” */
+.entry-domain {
+  font-style: italic;
+  color: var(--muted);
+}
+
+/* Citations: quotation first, source hanging below it */
+.entry-cite-quote {
+  font-size: 1.25rem;
+  line-height: 1.55;
+  color: var(--fg);
+  text-wrap: pretty;
+  max-width: 36rem;
+}
+
+/* See-also cross-references, one per line */
+.entry-refs > div {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 0.5rem;
+  font-size: 1.125rem;
+  line-height: 1.6;
+}
+
+.entry-refs > div + div {
+  margin-top: 0.625rem;
+}
+
+.entry-refs dt {
+  font-weight: 500;
+  color: var(--fg);
+}
+
+.entry-refs dt::after {
+  content: ' —';
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.entry-refs dd {
+  margin: 0;
+  color: var(--muted);
+}
+
+/* ————— The lexicon: shared apparatus for the section pages ————— */
+
+/* Section headword — the entry-headword's smaller sibling */
+.lex-headword {
+  font-family: var(--display);
+  font-size: clamp(2.75rem, 8vw, 4.25rem);
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+  font-weight: 500;
+  color: var(--fg);
+  text-wrap: balance;
+}
+
+/* Pronunciation / part-of-speech line under a headword */
+.lex-apparatus {
+  font-size: 1.0625rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.lex-apparatus em {
+  font-style: italic;
+}
+
+/* The one-line sense that opens a section */
+.lex-gloss {
+  font-size: 1.25rem;
+  line-height: 1.6;
+  color: var(--fg);
+  max-width: 38rem;
+  text-wrap: pretty;
+}
+
+/* Dictionary-style abbreviations: italic, no browser dotted underline */
+.lex-abbr[title] {
+  font-style: italic;
+  text-decoration: none;
+  cursor: help;
+}
+
+/* Accession numbers in the register */
+.lex-no {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--accent);
+}
+
+/* Lexicographic status labels in the addenda: “in preparation”, “struck” */
+.lex-status {
+  font-style: italic;
+  color: var(--accent);
+}
+
+/* The margin numbers: one numbering system for home, Inference, Now, and About.
+   Sections and entries carry a small mono number hanging in a left gutter,
+   the way sections are numbered in an engineering spec. */
+
+.spec-no {
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.05em;
+  color: var(--accent);
+  white-space: nowrap;
+  user-select: none;
+}
+
+/* Entry ids (feed positions) read quieter than section numbers */
+.spec-no-muted {
+  color: var(--muted);
+}
+
+/* A numbered row: gutter for the number, content to the right */
+.spec-row {
+  display: grid;
+  grid-template-columns: clamp(2.5rem, 9vw, 3.5rem) minmax(0, 1fr);
+  align-items: baseline;
+}
+
+/* Unnumbered content that should share the rows' left edge */
+.spec-indent {
+  padding-left: clamp(2.5rem, 9vw, 3.5rem);
+}
+
+/* An invariant: one claim, set large. The display moment of the home page. */
+.spec-invariant {
+  font-family: var(--display);
+  font-size: clamp(1.375rem, 3.6vw, 1.75rem);
+  line-height: 1.4;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--fg);
+  text-wrap: pretty;
 }
 
 /* Preserve monospace fonts for code and form fields */
@@ -604,5 +1047,5 @@ pre,
 kbd,
 input,
 textarea {
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, 'Roboto Mono', 'Segoe UI Mono', monospace;
+  font-family: var(--mono);
 }

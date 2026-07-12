@@ -1,6 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Plain rounded-square favicon in the requested color (#002FA7) -->
-<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img" aria-label="favicon">
-  <title>Favicon</title>
-  <rect width="64" height="64" fill="#002FA7" />
+<!-- Inference mark: the "therefore" symbol (∴) in cream on Klein blue. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img" aria-label="Inference">
+  <title>Inference</title>
+  <rect width="64" height="64" rx="14" fill="#002FA7" />
+  <g fill="#F5F2E9">
+    <circle cx="32" cy="24" r="6" />
+    <circle cx="23" cy="42" r="6" />
+    <circle cx="41" cy="42" r="6" />
+  </g>
 </svg>
