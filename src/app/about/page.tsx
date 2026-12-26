@@ -148,17 +148,7 @@ export default function AboutPage() {
             everything around it fails is.
           </p>
           <p>
-            On the side,{' '}
-            <a
-              href="https://github.com/edmolima/nanocompile"
-              target="_blank"
-              rel="noopener noreferrer"
-              className={accentLink}
-            >
-              nanocompile
-            </a>{' '}
-            and a book on building software you can trust. The full story (bio,
-            work, how to reach me) is on my main site,{' '}
+            The full story (bio, work, how to reach me) is on my main site,{' '}
             <a
               href="https://www.edmolima.com"
               target="_blank"
