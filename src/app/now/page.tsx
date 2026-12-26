@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 }
 
 // Update this whenever you revise the page.
-const UPDATED = '2026-07-11'
+const UPDATED = '2026-12-26'
 
 // Keep this current. It is the one page that is supposed to change.
 const ITEMS: Array<{ label: string; body: ReactNode }> = [
@@ -26,16 +26,6 @@ const ITEMS: Array<{ label: string; body: ReactNode }> = [
         The core of Dataqore. The part that has to be correct before anything
         else is allowed to be fast.
       </>
-    ),
-  },
-  {
-    label: 'On the side',
-    body: <>nanocompile, on weekends. It compiles, barely.</>,
-  },
-  {
-    label: 'Writing',
-    body: (
-      <>Early chapters of a book on building software you can trust. Mostly deleting.</>
     ),
   },
   {
