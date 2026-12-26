@@ -4,7 +4,7 @@ import { ThemeToggle } from './theme-toggle'
 const navItems = {
   '/': { name: 'Home' },
   '/now': { name: 'Now' },
-  '/about': { name: 'About' },
+  'https://www.edmolima.com/about': { name: 'About' },
 }
 
 export function Navbar() {

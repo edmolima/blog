@@ -30,7 +30,7 @@ ${writing}
 
 ## Pages
 - [Inference](${baseUrl}/inference): every piece, newest first
-- [About](${baseUrl}/about): background, current work, and how to read the site
+- [About](https://www.edmolima.com/about): who writes this, on the main site
 - [Now](${baseUrl}/now): what Edmo is working on at the moment
 
 ## Attribution

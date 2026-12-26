@@ -13,7 +13,7 @@ const accentLink =
 const LINKS = [
   { href: '/', label: 'Home', gloss: 'the front page.' },
   { href: '/inference', label: 'Inference', gloss: 'every piece, newest first.' },
-  { href: '/about', label: 'About', gloss: 'what this is, and who writes it.' },
+  { href: 'https://www.edmolima.com/about', label: 'About', gloss: 'who writes this, on the main site.' },
 ]
 
 export default function NotFound() {
