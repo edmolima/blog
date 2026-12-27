@@ -21,7 +21,7 @@ export function GET() {
 
   const body = `# Inference by Edmo Lima
 
-> Edmo Lima is a software engineer building for the age of AI. He writes about making intelligent systems more reliable and deterministic, and about AI itself from a working engineer's view: realistic, mature, and outside the hype. His background is in fintech and data (Nubank, C6 Bank, Creditas, OneFootball, TAYA). He builds Dataqore, a context layer that connects the systems a business already runs and turns them into answers people and AI agents can trust.
+> Edmo Lima is a software engineer building for the age of AI. He writes about making intelligent systems more reliable and deterministic, and about AI itself from a working engineer's view: realistic, mature, and outside the hype. His background is in fintech and products used by millions of people (Nubank, OneFootball, Creditas). He builds Dataqore, a context layer that connects the systems a business already runs and turns them into answers people and AI agents can trust.
 
 Four kinds of writing: essays (arguments), notes (how something works), fragments (a single thought), and definitions (a term pinned down).
 
