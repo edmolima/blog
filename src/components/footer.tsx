@@ -35,7 +35,7 @@ export default function Footer() {
           GitHub
         </a>
         <span className="text-[var(--muted)]" aria-hidden="true">&middot;</span>
-        <a href="https://x.com/soedmo" className={linkClass} rel="noopener noreferrer" target="_blank" aria-label="X, formerly Twitter (opens in new tab)">
+        <a href="https://x.com/typedmo" className={linkClass} rel="noopener noreferrer" target="_blank" aria-label="X, formerly Twitter (opens in new tab)">
           X
         </a>
       </nav>

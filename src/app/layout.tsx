@@ -58,8 +58,8 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'Inference by Edmo Lima',
     description: "Building software for the age of AI. Notes on AI from a working engineer's view: realistic, mature, outside the hype.",
-    site: '@soedmo',
-    creator: '@soedmo',
+    site: '@typedmo',
+    creator: '@typedmo',
     images: [`${baseUrl}/og?title=${encodeURIComponent('Inference by Edmo Lima')}`],
   },
   robots: {
