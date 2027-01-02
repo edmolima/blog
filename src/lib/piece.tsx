@@ -63,8 +63,8 @@ export async function pieceMetadata(
       card: 'summary_large_image',
       title,
       description: summary,
-      site: '@soedmo',
-      creator: '@soedmo',
+      site: '@typedmo',
+      creator: '@typedmo',
       images: [ogImage],
     },
     alternates: { canonical: url },
@@ -96,7 +96,7 @@ const AUTHOR = {
   '@type': 'Person',
   name: 'Edmo Lima',
   url: 'https://www.edmolima.com',
-  sameAs: [baseUrl, 'https://x.com/soedmo', 'https://github.com/edmolima'],
+  sameAs: [baseUrl, 'https://x.com/typedmo', 'https://github.com/edmolima'],
 }
 
 const PUBLISHER = {
@@ -202,7 +202,7 @@ function ShareRow({ piece }: { piece: Piece }) {
   // X: hook + link, attributed. Twitter appends the url after the text.
   const shareOnX = `https://twitter.com/intent/tweet?text=${encodeURIComponent(
     hook
-  )}&url=${encodeURIComponent(url)}&via=soedmo`
+  )}&url=${encodeURIComponent(url)}&via=typedmo`
 
   // LinkedIn dropped custom text from share-offsite; the feed composer is the
   // only URL that still pre-fills a phrase. Text carries the summary + link.
